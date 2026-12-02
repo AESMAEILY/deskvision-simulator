@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk Vision · Agents Desk Campaign Lab</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet"><style>:root{--navy:#14213D;--ink:#1F2937;--grey:#6B7280;--soft:#9CA3AF;--line:#E5E7EB;--light:#F3F4F6;--bg:#F7F8FA;--brand:#EA580C;--brandL:#FFEDD5;--green:#15803D;--greenL:#DCFCE7;--red:#DC2626;--redL:#FEE2E2;--amber:#B45309;--amberL:#FEF3C7;--blue:#1D4ED8;--blueL:#DBEAFE}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Calibri,system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.45}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;color:var(--navy);margin:0}
+h1{font-size:26px}h2{font-size:20px}h3{font-size:15px}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 22px}
+.logo{font-family:Cambria,Georgia,serif;font-size:19px;font-weight:700;white-space:nowrap}.logo span{color:var(--brand)}
+.team{color:#CBD5E1;font-size:13px;white-space:nowrap}
+.phases{display:flex;gap:6px;margin-left:8px;flex-wrap:wrap}
+.ph{font-size:12px;padding:4px 10px;border-radius:20px;background:#22314f;color:#CBD5E1;white-space:nowrap}
+.ph.done{background:#1f4d3a;color:#bbf7d0}.ph.now{background:var(--brand);color:#fff;font-weight:600}
+.money{margin-left:auto;text-align:right;min-width:190px}
+.money .lbl{font-size:11px;color:#CBD5E1}.money .val{font-size:18px;font-weight:700}
+.bar{height:6px;background:#22314f;border-radius:4px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--brand)}
+.btn{border:0;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:14px;background:var(--brand);color:#fff}
+.btn.sec{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.ghost{background:transparent;color:#CBD5E1;border:1px solid #33415f;padding:6px 12px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 22px 60px}
+.steps{display:flex;gap:6px;margin:4px 0 16px;flex-wrap:wrap}
+.step{padding:8px 14px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--grey);cursor:pointer}
+.step.on{background:var(--navy);color:#fff;border-color:var(--navy)}.step.ok{color:var(--green)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.g-side{grid-template-columns:1.35fr 1fr}
+@media(max-width:1100px){.g6{grid-template-columns:repeat(3,1fr)}.g4,.g3{grid-template-columns:repeat(2,1fr)}.g-side,.g2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin-bottom:10px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:4px}
+.kpi .v{font-size:24px;font-weight:700;color:var(--navy)}.kpi .l{font-size:12px;color:var(--grey)}.kpi .s{font-size:12px;margin-top:2px}
+.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}.muted{color:var(--grey)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11px;color:var(--grey);text-align:right;font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th[title]{cursor:help;text-decoration:underline dotted var(--soft)}
+td{padding:7px 6px;border-bottom:1px solid var(--light);text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:1px solid var(--line)}
+.tag{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:600}
+.t-scale{background:var(--greenL);color:var(--green)}.t-hold{background:var(--blueL);color:var(--blue)}.t-fix{background:var(--amberL);color:var(--amber)}.t-cut{background:var(--redL);color:var(--red)}.t-none{background:var(--light);color:var(--grey)}
+.opts{display:grid;gap:8px}
+.opt{display:block;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--soft)}.opt.sel{border-color:var(--brand);background:#FFF7F0}
+.opt b{display:block;color:var(--navy);font-size:14px}.opt small{color:var(--grey);font-size:12px}
+.opt input{display:none}
+.row{display:flex;gap:10px;align-items:center}
+.lbl2{font-size:12px;font-weight:700;color:var(--grey);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.amount{font-size:22px;font-weight:700;color:var(--navy)}
+.plan{background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px}
+.plan .l{color:#CBD5E1;font-size:12px}.plan .v{font-size:20px;font-weight:700}
+.hint{background:var(--light);border-radius:10px;padding:10px 12px;font-size:13px}
+.hint b{color:var(--brand)}
+.note{border-left:4px solid var(--amber);background:var(--amberL);padding:8px 12px;border-radius:6px;margin:6px 0;font-size:13px}
+.note.red{border-color:var(--red);background:var(--redL)}.note.green{border-color:var(--green);background:var(--greenL)}
+.news{border-left:4px solid var(--brand);padding:6px 12px;margin:6px 0;background:#fff}
+.formula{font-family:Consolas,Menlo,monospace;font-size:12px;color:var(--navy);background:var(--light);padding:2px 6px;border-radius:4px}
+.footer-nav{display:flex;justify-content:space-between;margin-top:16px}
+.big{font-size:34px;font-weight:700;color:var(--navy)}
+.center{text-align:center}
+.letter{max-width:820px;margin:20px auto}
+.letter p{font-size:15px}
+input[type=text],input[type=number]{font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;width:100%}
+input[type=number]{width:140px}
+svg text{font-family:"Segoe UI",Calibri,system-ui,sans-serif}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--grey);margin-top:4px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.score-row{display:grid;grid-template-columns:1fr 90px 120px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--light)}
+.meter{height:8px;background:var(--light);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--brand)}
+.toggle{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{border:0;background:#fff;padding:7px 14px;cursor:pointer;font-size:13px}.toggle button.on{background:var(--navy);color:#fff}
+/* layout safety: nothing may push the page wider than the screen */
+.grid>*,.card{min-width:0}
+html,body{overflow-x:hidden}
+svg{max-width:100%}
+a.btn{display:inline-block;text-decoration:none}
+.top{flex-wrap:wrap}
+@media(max-width:1100px){.money{min-width:0}}
+@media(max-width:760px){
+  .top{gap:8px;padding:8px 12px}.phases{order:3;width:100%;margin-left:0}.money{margin-left:auto}
+  .wrap{padding:12px 12px 50px}h1{font-size:21px}
+  .g6,.g4,.g3,.g2,.g-side{grid-template-columns:1fr 1fr}
+  .g3,.g2,.g-side{grid-template-columns:1fr}
+  .row{flex-wrap:wrap}.footer-nav{gap:10px;flex-wrap:wrap}
+  .score-row{grid-template-columns:1fr 60px 80px}
+  .big{font-size:26px}.kpi .v{font-size:20px}
+  .opts[style]{grid-template-columns:1fr!important}
+}
+.card svg{display:block;margin:0 auto;max-width:100%;height:auto}
+/* ===== design polish v4.4 ===== */
+:root{--ink:#1F2937;--grey:#64748B;--line:#E2E8F0;--light:#F1F5F9;--bg:#F5F7FA}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Source Serif 4",Cambria,Georgia,serif;letter-spacing:-.01em}
+h1{font-size:28px}h2{font-size:21px}h3{font-size:15.5px;font-weight:700}
+.top{box-shadow:0 2px 10px rgba(15,23,42,.18)}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h3{margin-bottom:12px}
+.grid{gap:16px}
+.kpi{display:flex;flex-direction:column;gap:2px}
+.kpi .l{font-size:12px;font-weight:600;color:var(--grey);text-transform:none}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .s{font-size:11.5px;line-height:1.35}
+.kbar{position:relative;height:6px;background:var(--light);border-radius:3px;margin:6px 0 4px;overflow:visible}
+.kbar i{display:block;height:100%;border-radius:3px}
+.kbar b{position:absolute;top:-3px;width:2px;height:12px;background:#334155;border-radius:1px}
+/* tables: numbers right-aligned in tabular figures, quiet rules, sticky first column when scrolling */
+table{font-variant-numeric:tabular-nums;border-collapse:separate;border-spacing:0}
+th{font-size:11px;font-weight:600;color:var(--grey);background:#F8FAFC;padding:8px 10px;border-bottom:1px solid var(--line);white-space:normal;vertical-align:bottom;line-height:1.25;min-width:56px}
+th:first-child{border-top-left-radius:8px}th:last-child{border-top-right-radius:8px}
+td{padding:8px 10px;border-bottom:1px solid #EEF2F6;vertical-align:middle}
+tbody tr:hover td,table tr:hover td{background:#FAFBFD}
+tr.tot td{background:#F8FAFC;font-weight:700;border-top:1px solid var(--line);border-bottom:0}
+td:first-child,th:first-child{position:sticky;left:0;z-index:1;text-align:left}
+td:first-child{background:#fff}
+tr.tot td:first-child,th:first-child{background:#F8FAFC}
+td small{font-size:11px}
+.tag{padding:3px 9px;font-size:11.5px;white-space:nowrap}
+.legend{font-size:11.5px;margin-top:8px;line-height:1.5}
+.legend i{width:12px;height:12px;border-radius:3px}
+.hint{border:1px solid #E8EDF3;background:#F8FAFC}
+.news{border-left:3px solid var(--brand);background:#FFF8F3;border-radius:0 8px 8px 0;padding:8px 12px}
+.note{border-radius:0 8px 8px 0}
+.plan{border-radius:14px;padding:16px 18px}
+.opt{border-radius:10px;transition:border-color .15s,background .15s}
+.btn{border-radius:10px;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+.btn:hover{filter:brightness(1.05)}
+.step{border-radius:10px}
+.wrap{max-width:1360px}
+svg text{font-family:Inter,"Segoe UI",system-ui,sans-serif}
+@media(prefers-reduced-motion:no-preference){.card{transition:box-shadow .2s}.card:hover{box-shadow:0 4px 14px rgba(15,23,42,.06)}}
+</style></head>
+<body><div id="app"></div>
+<script>// Desk Vision v4 — market model. Deterministic. Shared by the browser app and node tests.
+(function (root) {
+const BUDGET = 5000, HOUR_COST = 45;
+// founders' targets, based on the pilot (56 paying in 14 days at €48 cash per customer)
+const GOAL = 100, FLOOR = 60, TARGET_CAC = 50, MAXCAC = 65, PHASE_MAX = 2500, TARGET_ICP = 0.6;
+
+const PHASES = [
+  { id: 0, name: "Warm-up", dates: "15 Dec – 1 Jan", weeks: 2.5, demand: 0.6, metaCpm: 1.25,
+    news: ["Christmas: most agents are offline until January.", "Meta and Google ad prices rise in December (more advertisers)."] },
+  { id: 1, name: "Window opens", dates: "2 – 10 Jan", weeks: 1.3, demand: 1.4, metaCpm: 1.0,
+    news: ["The transfer window opened on 2 January.", "Searches for scouting and agent tools jump."] },
+  { id: 2, name: "Peak", dates: "11 – 28 Jan", weeks: 2.5, demand: 1.6, metaCpm: 1.1, competitor: true,
+    news: ["Peak of the window: most deals are being negotiated.", "A competitor launched a free AI player search."] },
+  { id: 3, name: "Deadline", dates: "29 Jan – 5 Feb", weeks: 1.1, demand: 1.2, metaCpm: 1.0,
+    news: ["Deadline day is 2 February.", "Clubs finally decide on tools they tested in January."] },
+];
+
+const CH = [
+  { id: "google", name: "Google Search", kind: "paid" },
+  { id: "meta", name: "Meta Ads", kind: "paid" },
+  { id: "linkedin", name: "LinkedIn Ads", kind: "paid" },
+  { id: "webinar", name: "Partner webinar", kind: "owned" },
+  { id: "referral", name: "Referral program", kind: "owned" },
+  { id: "outreach", name: "Founder outreach", kind: "owned" },
+  { id: "content", name: "Content & newsletter", kind: "owned" },
+];
+
+// ---------- Google: keyword groups (searches per week in Germany)
+const KW = {
+  exact: { label: "Exact: agent terms", ex: "\"football agent software\", \"spielerberater software\"", searches: 150, cpc: 2.6, ctr: 0.07, cvr: 0.11, icp: 0.75, comp: "High" },
+  phrase: { label: "Phrase: scouting software", ex: "\"football scouting software\", \"scouting tool\"", searches: 500, cpc: 2.9, ctr: 0.045, cvr: 0.09, icp: 0.5, comp: "Medium" },
+  broad: { label: "Broad: football scouting", ex: "football scouting (and anything similar)", searches: 5000, cpc: 1.8, ctr: 0.022, cvr: 0.06, icp: 0.06, comp: "Low" },
+};
+const KWSET = { exact: ["exact"], exact_phrase: ["exact", "phrase"], all: ["exact", "phrase", "broad"] };
+const BID = { low: { label: "€1.50 max per click", max: 1.5, is: 0.3 }, mid: { label: "€3.00 max per click", max: 3, is: 0.65 }, high: { label: "€5.00 max per click", max: 5, is: 0.9 } };
+
+// ---------- Meta / LinkedIn audiences
+const AUD = {
+  broad: { label: "Broad: football interest", size: 6500000, cpm: 7.5, ctr: 0.0123, cvr: 0.064, icp: 0.07 },
+  lookalike: { label: "Lookalike of our customers", size: 450000, cpm: 9.5, ctr: 0.010, cvr: 0.07, icp: 0.18 },
+  retarget: { label: "Retargeting: website visitors", size: null, cpm: 14, ctr: 0.022, cvr: 0.12, icp: 0.55 },
+  list: { label: "Our agent list (CRM upload)", size: 550, cpm: 18, ctr: 0.025, cvr: 0.14, icp: 0.85 },
+};
+const OBJ = { traffic: { label: "Traffic (clicks)", cpm: 1, cvr: 1, icp: 1 }, leads: { label: "Leads (sign-ups)", cpm: 1.35, cvr: 1.9, icp: 1.15 } };
+const PLACE = { auto: { label: "Automatic (includes Audience Network)", cpm: 0.85, cvr: 1.0, fake: 0.25 }, feeds: { label: "Feeds & Reels only", cpm: 1, cvr: 1, fake: 0.02 } };
+const CREA = { demo: { label: "AI demo video", ctr: 1, icp: 1 }, testimonial: { label: "Agent testimonial", ctr: 0.9, icp: 1.5 }, carousel: { label: "Player-card carousel", ctr: 1.25, icp: 0.8 } };
+const LI = { titles: { label: "Job titles: football agents, scouts", size: 2600, cpm: 34, ctr: 0.0057, cvr: 0.2, icp: 0.65 }, industry: { label: "Sports industry (broad)", size: 60000, cpm: 22, ctr: 0.0045, cvr: 0.12, icp: 0.2 } };
+const PROD = { freelance: { label: "Freelance designer", cost: 300, hours: 0, ctr: 1.0, icp: 1.0 }, aiedit: { label: "AI tools + human edit", cost: 40, hours: 6, ctr: 1.0, icp: 1.0 }, aionly: { label: "AI only, unedited", cost: 10, hours: 0, ctr: 0.65, icp: 0.85 }, reuse: { label: "Reuse last phase's ads", cost: 0, hours: 0, ctr: 0.85, icp: 1.0 } };
+
+// ---------- strategy
+const SEGS = ["solo", "agency", "club"];
+const SEGN = { solo: "Solo agents", agency: "Agencies", club: "Clubs" };
+const MSG = { speed: "Shortlists in minutes", noagents: "Find players nobody represents", deal: "Know your commission before the call", trust: "Nothing on this desk leaves it" };
+const FIT = { speed: { solo: 1.0, agency: 0.95, club: 1.2 }, noagents: { solo: 1.2, agency: 1.0, club: 0.85 }, deal: { solo: 1.1, agency: 1.1, club: 0.8 }, trust: { solo: 0.9, agency: 1.25, club: 1.05 } };
+const MIX = { google: [0.6, 0.3, 0.1], meta: [0.7, 0.2, 0.1], linkedin: [0.4, 0.35, 0.25], webinar: [0.35, 0.55, 0.1], referral: [0.5, 0.45, 0.05], outreach: [0.3, 0.5, 0.2], content: [0.6, 0.3, 0.1] };
+const TRUST = { google: 0.8, meta: 0.6, linkedin: 0.9, webinar: 0.8, referral: 2.0, outreach: 1.07, content: 0.55 };
+const ARPA = { solo: 7.5, agency: 12.0, club: 11.0 }; // average about €9.69 a month, as in the deck
+const OFFER = { monthly: { label: "Monthly plan", conv: 1.0, churn: 0.04 }, annual: { label: "Annual plan (2 months free)", conv: 0.8, churn: 0.022 } };
+const GM = 0.8, ACT = 0.6, ACT_FIX = 0.78, PAYRATE = 0.5, ONBOARD_COST = 400;
+
+const PILOT = { // the 14-day test, real per-channel numbers from the workbook
+  google: { spend: 354.87, imp: 3030, clicks: 123, su: 11, icp: 6, paying: 1 },
+  meta: { spend: 581.1, imp: 90907, clicks: 1116, su: 95, icp: 5, paying: 2, fake: 24 },
+  linkedin: { spend: 705.59, imp: 20547, clicks: 117, su: 23, icp: 15, paying: 4 },
+  webinar: { spend: 400, imp: 7080, clicks: 435, su: 47, icp: 42, paying: 10 },
+  referral: { spend: 140.26, imp: 1233, clicks: 265, su: 18, icp: 18, paying: 11 },
+  outreach: { spend: 250.15, imp: 835, clicks: 126, su: 35, icp: 34, paying: 11, hours: 42 },
+  content: { spend: 264.82, imp: 21499, clicks: 892, su: 49, icp: 18, paying: 3 },
+};
+const PILOT_PAYING_TOTAL = 56, PILOT_VISITS = 5890;
+
+const DEFAULTS = {
+  google: { budget: 300, kw: "all", neg: false, bid: "mid" },
+  meta: { budget: 300, aud: "broad", obj: "traffic", place: "auto", crea: "demo" },
+  linkedin: { budget: 200, aud: "titles" },
+  webinar: { count: 0, partner: true },
+  referral: { reward: 10 },
+  outreach: { hours: 10 },
+  content: { budget: 100 },
+  strategy: { target: "all", msg: "speed", offer: "monthly", onboarding: false, prod: "freelance" },
+  forecast: null,
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function newGame(team) {
+  return { v: 4, id: Math.random().toString(36).slice(2, 7), team: String(team || "Team").slice(0, 30), phase: 0, spent: 0, history: [], decisions: clone(DEFAULTS), onboardingBought: false,
+    visits: PILOT_VISITS, payingBase: PILOT_PAYING_TOTAL, clubCarry: 0, contentCarry: 0, done: false };
+}
+
+// ---------- input validation: every decision is forced into its allowed range
+const num = (x, lo, hi, step) => { x = Number(x); if (!isFinite(x)) x = lo; x = Math.max(lo, Math.min(hi, x)); return step ? Math.round(x / step) * step : x; };
+const pick = (x, obj, def) => Object.prototype.hasOwnProperty.call(obj, x) ? x : def;
+const REWARDS = [0, 10, 25];
+function sanitize(d) {
+  d = d && typeof d === "object" ? d : {}; const D = DEFAULTS, o = clone(D);
+  const g = d.google || {}, m = d.meta || {}, l = d.linkedin || {}, w = d.webinar || {}, s = d.strategy || {};
+  o.google = { budget: num(g.budget, 0, 1500, 25), kw: pick(g.kw, KWSET, D.google.kw), neg: !!g.neg, bid: pick(g.bid, BID, D.google.bid) };
+  o.meta = { budget: num(m.budget, 0, 1500, 25), aud: pick(m.aud, AUD, D.meta.aud), obj: pick(m.obj, OBJ, D.meta.obj), place: pick(m.place, PLACE, D.meta.place), crea: pick(m.crea, CREA, D.meta.crea) };
+  o.linkedin = { budget: num(l.budget, 0, 1500, 25), aud: pick(l.aud, LI, D.linkedin.aud) };
+  o.webinar = { count: num(w.count, 0, 2, 1), partner: w.partner === undefined ? true : !!w.partner };
+  o.referral = { reward: REWARDS.indexOf(Number((d.referral || {}).reward)) >= 0 ? Number(d.referral.reward) : 10 };
+  o.outreach = { hours: num((d.outreach || {}).hours, 0, 20, 1) };
+  o.content = { budget: num((d.content || {}).budget, 0, 600, 25) };
+  o.strategy = { target: ["all", "solo", "agency", "club"].indexOf(s.target) >= 0 ? s.target : "all", msg: pick(s.msg, MSG, D.strategy.msg), offer: pick(s.offer, OFFER, D.strategy.offer), onboarding: !!s.onboarding, prod: pick(s.prod, PROD, D.strategy.prod) };
+  o.forecast = (d.forecast === null || d.forecast === undefined || d.forecast === "" || !isFinite(Number(d.forecast))) ? null : num(d.forecast, 0, 999, 0);
+  return o;
+}
+// referral rewards are paid per result: reserve the maximum (every referred sign-up pays)
+function refSignups(g, r, reward) { return Math.min(g.payingBase, 150) * ({ 0: 0.03, 10: 0.08, 25: 0.11 }[reward]) * Math.pow(PHASES[r].demand, 0.3); }
+function planParts(g, d) {
+  const fixedProd = PROD[d.strategy.prod].cost, onb = d.strategy.onboarding && !g.onboardingBought ? ONBOARD_COST : 0;
+  const refReserve = Math.ceil(refSignups(g, Math.min(g.phase, 3), d.referral.reward) * 0.85 * d.referral.reward);
+  return { google: d.google.budget, meta: d.meta.budget, linkedin: d.linkedin.budget, webinar: d.webinar.count * 400, content: d.content.budget, creatives: fixedProd, onboarding: onb, referral: refReserve };
+}
+// cash a phase plan can cost at most (Google can spend less; referral reserve is a maximum)
+function planCost(g, d) { const p = planParts(g, d); return Object.values(p).reduce((a, x) => a + x, 0); }
+function budgetLeft(g) { return Math.max(0, BUDGET - g.spent); }
+// the founders release money per phase: at most €2,500 in one phase
+function phaseLimit(g) { return Math.min(PHASE_MAX, budgetLeft(g)); }
+// share of the window's demand in each phase (weeks × demand): a guide for pacing the budget
+const PACE = (() => { const w = PHASES.map(p => p.weeks * p.demand), s = w.reduce((a, x) => a + x, 0); return w.map(x => x / s); })();
+// shrink a plan until it fits the budget left; returns a list of what changed
+function fitPlan(g, d) {
+  const changes = [], left = () => phaseLimit(g) - planCost(g, d);
+  if (left() >= 0) return changes;
+  const paid = ["google", "meta", "linkedin", "content"], pool = () => paid.reduce((a, k) => a + d[k].budget, 0);
+  const fixedNoPaid = planCost(g, d) - pool();
+  if (phaseLimit(g) - fixedNoPaid >= 0 && pool() > 0) {
+    const f = Math.max(0, (phaseLimit(g) - fixedNoPaid) / pool());
+    paid.forEach(k => d[k].budget = Math.floor(d[k].budget * f / 25) * 25); changes.push("ad and content budgets scaled to " + Math.round(f * 100) + "%");
+  }
+  if (left() < 0 && d.webinar.count > 0) { paid.forEach(k => d[k].budget = 0); while (left() < 0 && d.webinar.count > 0) d.webinar.count--; changes.push("fewer webinars"); }
+  if (left() < 0 && d.strategy.onboarding && !g.onboardingBought) { d.strategy.onboarding = false; changes.push("onboarding fix removed"); }
+  if (left() < 0 && PROD[d.strategy.prod].cost > 0) { d.strategy.prod = "reuse"; changes.push("reuse last phase's ads"); }
+  if (left() < 0 && d.referral.reward > 0) { d.referral.reward = left() + planParts(g, d).referral >= 0 && d.referral.reward === 25 ? 10 : 0; if (left() < 0) d.referral.reward = 0; changes.push("lower referral reward"); }
+  if (left() < 0) { paid.forEach(k => d[k].budget = 0); d.webinar.count = 0; changes.push("all paid budgets set to €0"); }
+  return changes;
+}
+
+// ---------- planner helpers (what a real ad tool shows you before you spend)
+function googlePlan(g, d, r) {
+  const P = PHASES[r], b = BID[d.google.bid];
+  let clicksAvail = 0, cost = 0, parts = [];
+  KWSET[d.google.kw].forEach(k => {
+    const K = KW[k]; let ctr = K.ctr, icp = K.icp;
+    if (d.google.neg && k === "broad") { ctr *= 0.8; icp = Math.min(0.25, icp * 3); }
+    if (d.google.neg && k === "phrase") icp = Math.min(0.8, icp * 1.2);
+    const cpc = Math.min(b.max, K.cpc * (0.7 + 0.3 * b.is));
+    const imp = K.searches * P.weeks * P.demand * b.is, cl = imp * ctr;
+    clicksAvail += cl; cost += cl * cpc; parts.push({ k, imp, clicks: cl, cpc, ctr, cvr: K.cvr, icp });
+  });
+  return { maxSpend: cost, clicksAvail, parts };
+}
+function metaPlan(g, d, r) {
+  const P = PHASES[r], A = AUD[d.meta.aud], O = OBJ[d.meta.obj], PL = PLACE[d.meta.place];
+  const size = A.size == null ? Math.round(g.visits * 0.6) : A.size;
+  const cpm = A.cpm * O.cpm * PL.cpm * P.metaCpm;
+  const imp = (d.meta.budget || 0) / cpm * 1000;
+  const freq = size ? imp / size / P.weeks : 0;
+  return { size, cpm, imp, freq, cap: size * 4 * P.weeks };
+}
+function liPlan(g, d, r) {
+  const P = PHASES[r], A = LI[d.linkedin.aud];
+  const imp = (d.linkedin.budget || 0) / A.cpm * 1000;
+  return { size: A.size, cpm: A.cpm, imp, freq: imp / A.size / P.weeks, cap: A.size * 4 * P.weeks };
+}
+
+// ---------- run one phase
+function runPhase(g, d) {
+  d = sanitize(d);
+  const r = Math.min(g.phase, PHASES.length - 1), P = PHASES[r], S = d.strategy, prod = PROD[S.prod];
+  const out = { phase: r, channels: {}, events: [], notes: [] };
+  const fatigue = (imp, cap) => imp <= cap ? imp : cap + (imp - cap) * 0.25;
+
+  // Google
+  {
+    const gp = googlePlan(g, d, r), budget = d.google.budget || 0;
+    const spend = Math.min(budget, gp.maxSpend), share = gp.maxSpend > 0 ? spend / gp.maxSpend : 0;
+    let imp = 0, clicks = 0, su = 0, icp = 0;
+    gp.parts.forEach(p => { const c = p.clicks * share; clicks += c; imp += p.imp * share; su += c * p.cvr; icp += c * p.cvr * p.icp; });
+    const c = { spend, imp, clicks, su, icp, fake: 0, returned: budget - spend };
+    if (c.returned > 20) out.notes.push({ ch: "google", t: "Only €" + Math.round(spend) + " could be spent: there are not enough searches at this bid. €" + Math.round(c.returned) + " stayed in the budget." });
+    if (d.google.kw === "all" && !d.google.neg) out.notes.push({ ch: "google", t: "Broad keywords without negative keywords: many clicks from people searching for games and scout courses." });
+    out.channels.google = c;
+  }
+  // Meta
+  {
+    const A = AUD[d.meta.aud], O = OBJ[d.meta.obj], PL = PLACE[d.meta.place], CR = CREA[d.meta.crea], mp = metaPlan(g, d, r);
+    const spend = d.meta.budget || 0, impEff = fatigue(mp.imp, mp.cap);
+    const clicks = impEff * A.ctr * CR.ctr * prod.ctr;
+    const real = clicks * A.cvr * O.cvr * (d.meta.place === "auto" ? 1 : 1) * P.demand ** 0.3;
+    let fake = real * PL.fake / (1 - PL.fake);
+    if (r === 2 && d.meta.place === "auto" && spend > 0) { fake *= 2.2; out.events.push("Bot attack: " + Math.round(fake) + " fake sign-ups came through Audience Network."); }
+    const icp = real * Math.min(0.95, A.icp * O.icp * CR.icp * prod.icp);
+    out.channels.meta = { spend, imp: mp.imp, clicks, su: real + fake, icp, fake, freq: mp.freq };
+    if (mp.imp > mp.cap && spend > 0) out.notes.push({ ch: "meta", t: "The audience is too small for this budget: people saw the ad about " + Math.round(mp.freq) + " times a week. Most of the extra money was wasted." });
+    if (d.meta.place === "auto" && spend > 0) out.notes.push({ ch: "meta", t: "Automatic placement included Audience Network: " + Math.round(fake) + " sign-ups were fake (throwaway emails)." });
+  }
+  // LinkedIn
+  {
+    const A = LI[d.linkedin.aud], lp = liPlan(g, d, r), spend = d.linkedin.budget || 0;
+    const clicks = fatigue(lp.imp, lp.cap) * A.ctr * prod.ctr, su = clicks * A.cvr * P.demand ** 0.3;
+    out.channels.linkedin = { spend, imp: lp.imp, clicks, su, icp: su * A.icp * prod.icp, fake: 0, freq: lp.freq };
+    if (lp.imp > lp.cap && spend > 0) out.notes.push({ ch: "linkedin", t: "Too much budget for a small audience: about " + Math.round(lp.freq) + " views per person a week." });
+  }
+  // Webinar
+  {
+    const n = d.webinar.count || 0; let att = 0;
+    for (let i = 0; i < n; i++) att += 55 * Math.sqrt(P.demand) * (d.webinar.partner ? 1 : 0.45) * (i === 0 ? 1 : 0.55) * (r === 0 ? 0.6 : 1);
+    const su = att * 0.65;
+    out.channels.webinar = { spend: n * 400, imp: att * 15, clicks: att * 1.2, su, icp: su * 0.89, fake: 0, attendees: att };
+    if (n && !d.webinar.partner) out.notes.push({ ch: "webinar", t: "Without a partner association, far fewer agents joined the webinar." });
+  }
+  // Referral (paid per paying customer, computed after conversion)
+  {
+    const su = refSignups(g, r, d.referral.reward);
+    out.channels.referral = { spend: 0, imp: su * 60, clicks: su * 14, su, icp: su * 0.95, fake: 0 };
+  }
+  // Founder outreach
+  {
+    const h = Math.min(20, d.outreach.hours || 0), su = h * 0.7 * Math.sqrt(P.demand);
+    out.channels.outreach = { spend: 0, timeCost: h * HOUR_COST, hours: h, imp: h * 20, clicks: h * 3, su, icp: su * 0.95, fake: 0 };
+  }
+  // Content (half now, half next phase)
+  {
+    const b = d.content.budget || 0, now = b / 5.4 * 0.5 * Math.pow(P.demand, 0.2), su = now + g.contentCarry;
+    out.channels.content = { spend: b, imp: b * 80, clicks: b * 3.4, su, icp: su * 0.37, fake: 0 };
+    out.nextContent = b / 5.4 * 0.5;
+  }
+
+  // ---- conversion: sign-ups -> active -> paying, by segment
+  const act = (S.onboarding || g.onboardingBought) ? ACT_FIX : ACT;
+  const comp = P.competitor ? (S.msg === "trust" ? 1.0 : S.msg === "deal" ? 0.95 : 0.85) : 1;
+  if (P.competitor) out.events.push(S.msg === "trust" ? "A competitor went free. Your trust message held: agencies stayed." : "A competitor went free: fewer sign-ups turned into paying customers.");
+  const sat = Math.max(0.35, 1 - (g.payingBase - PILOT_PAYING_TOTAL) / 500);
+  const segPay = { solo: 0, agency: 0, club: 0 };
+  let newPaying = 0, carryClub = 0;
+  const ltvOf = sg => ARPA[sg] * GM / OFFER[S.offer].churn;
+  CH.forEach(ch => {
+    const c = out.channels[ch.id];
+    const mix = MIX[ch.id].slice();
+    if (S.target !== "all") { const i = SEGS.indexOf(S.target); mix[i] *= 1.5; const s = mix.reduce((a, b) => a + b, 0); for (let k = 0; k < 3; k++) mix[k] /= s; }
+    const nonIcp = Math.max(0, c.su - c.icp - c.fake);
+    c.active = Math.min(c.su - c.fake, c.icp * act + nonIcp * 0.2);
+    const seg = { solo: nonIcp * 0.2 * 0.03, agency: 0, club: 0 }; let later = 0;
+    SEGS.forEach((sg, i) => {
+      const tgt = S.target === "all" ? 1 : (S.target === sg ? 1.1 : 0.9);
+      let p = c.icp * mix[i] * act * PAYRATE * TRUST[ch.id] * FIT[S.msg][sg] * tgt * OFFER[S.offer].conv * comp * sat;
+      if (sg === "club" && r < 3) { later += p * 0.5; p *= 0.5; }
+      seg[sg] += p;
+    });
+    // nobody pays without being active: at most 85% of a channel's active users become paying (now or later)
+    const total = seg.solo + seg.agency + seg.club + later, cap = c.active * 0.85;
+    if (total > cap && total > 0) { const k = cap / total; SEGS.forEach(sg => seg[sg] *= k); later *= k; }
+    c.paying = seg.solo + seg.agency + seg.club; c.later = later;
+    c.value = SEGS.reduce((a, sg) => a + seg[sg] * ltvOf(sg), 0);
+    c.mrr = SEGS.reduce((a, sg) => a + seg[sg] * ARPA[sg], 0);
+    SEGS.forEach(sg => segPay[sg] += seg[sg]);
+    newPaying += c.paying; carryClub += later;
+  });
+  // clubs that tested in the last phase and decided now
+  out.clubLate = g.clubCarry > 0 ? g.clubCarry : 0;
+  if (out.clubLate) { segPay.club += out.clubLate; newPaying += out.clubLate; }
+  out.lateValue = out.clubLate * ltvOf("club"); out.lateMrr = out.clubLate * ARPA.club;
+  // referral rewards are paid per new paying customer
+  out.channels.referral.spend = out.channels.referral.paying * d.referral.reward;
+  let mrr = 0, ltv = 0;
+  SEGS.forEach(sg => { mrr += segPay[sg] * ARPA[sg]; ltv += segPay[sg] * ltvOf(sg); });
+  out.segPay = segPay;
+
+  // costs
+  const costs = { google: out.channels.google.spend, meta: out.channels.meta.spend, linkedin: out.channels.linkedin.spend, webinar: out.channels.webinar.spend,
+    referral: out.channels.referral.spend, content: out.channels.content.spend, creatives: PROD[S.prod].cost, onboarding: S.onboarding && !g.onboardingBought ? ONBOARD_COST : 0 };
+  const fixed = costs.creatives + costs.onboarding;
+  const cash = Object.values(costs).reduce((a, x) => a + x, 0);
+  const time = { outreach: out.channels.outreach.timeCost, creatives: PROD[S.prod].hours * HOUR_COST };
+  const timeCost = time.outreach + time.creatives;
+  const sum = k => CH.reduce((a, ch) => a + out.channels[ch.id][k], 0);
+  const su = sum("su"), icpSu = sum("icp"), fake = sum("fake"), visits = sum("clicks"), active = sum("active");
+  const grossMonthly = mrr * GM;
+  Object.assign(out, { newPaying, mrr, ltv, cash, costs, fixed, time, timeCost, su, icpSu, fake, visits, active, profit: ltv - cash - timeCost,
+    cac: newPaying > 0 ? cash / newPaying : null, fullCac: newPaying > 0 ? (cash + timeCost) / newPaying : null,
+    payback: grossMonthly > 0 ? (cash + timeCost) / grossMonthly : null, roi: (cash + timeCost) > 0 ? ltv / (cash + timeCost) : null,
+    forecast: d.forecast, carryClub, ltvPer: newPaying > 0 ? ltv / newPaying : 0 });
+  return out;
+}
+
+function commit(g, d) {
+  if (g.done || g.phase >= PHASES.length) throw new Error("game over");
+  d = sanitize(d);
+  if (planCost(g, d) > phaseLimit(g) + 0.01) throw new Error("over budget");
+  const res = runPhase(g, d);
+  res.decisions = clone(d);
+  g.history.push(res);
+  g.spent = Math.round((g.spent + res.cash) * 100) / 100;
+  g.visits += res.visits;
+  g.payingBase += res.newPaying;
+  g.clubCarry = res.carryClub;
+  g.contentCarry = res.nextContent;
+  if (d.strategy.onboarding) g.onboardingBought = true;
+  g.phase += 1;
+  if (g.phase >= PHASES.length) g.done = true;
+  g.decisions = clone(d); g.decisions.forecast = null;
+  if (g.onboardingBought) g.decisions.strategy.onboarding = true;
+  if (d.strategy.prod !== "reuse") g.decisions.strategy.prod = "reuse";
+  if (!g.done) fitPlan(g, g.decisions);
+  return res;
+}
+
+function totals(g) {
+  const H = g.history, sum = f => H.reduce((a, h) => a + f(h), 0);
+  const paying = sum(h => h.newPaying), cash = sum(h => h.cash), ltv = sum(h => h.ltv), time = sum(h => h.timeCost);
+  const su = sum(h => h.su), icp = sum(h => h.icpSu), fake = sum(h => h.fake), mrr = sum(h => h.mrr);
+  const fc = H.filter(h => h.forecast != null);
+  const err = fc.length ? fc.reduce((a, h) => a + Math.min(3, Math.abs(h.forecast - h.newPaying) / Math.max(3, h.newPaying)), 0) / fc.length : null;
+  return { paying, cash, ltv, time, profit: ltv - cash - time, cac: paying > 0.5 ? cash / paying : null, fullCac: paying > 0.5 ? (cash + time) / paying : null,
+    su, icp, fake, icpShare: (su - fake) > 0 ? icp / (su - fake) : 0, mrr, fcErr: err, roi: cash + time > 0 ? ltv / (cash + time) : null };
+}
+
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+function score(g, refProfit) {
+  const T = totals(g), s = {};
+  const vol = clamp(T.paying / GOAL, 0, 1); // small results earn small efficiency, targeting and forecast points
+  s.customers = { pts: 25 * clamp((T.paying - 30) / (GOAL - 30), 0, 1), max: 25, label: "New paying customers (target 100, minimum 60)", val: Math.round(T.paying) + " of 100" };
+  const cac = T.cac == null ? 999 : T.cac;
+  s.efficiency = { pts: vol * (cac <= 45 ? 20 : cac <= MAXCAC ? 20 - (cac - 45) / 20 * 8 : cac <= 100 ? 12 - (cac - MAXCAC) / 35 * 12 : 0), max: 20, label: "Cost per paying customer (target €50, limit €65)", val: T.cac == null ? "–" : "€" + Math.round(T.cac) };
+  s.profit = { pts: 20 * clamp(T.profit / (refProfit || 15000), 0, 1), max: 20, label: "Profit: customer value minus all costs", val: "€" + Math.round(T.profit).toLocaleString("en") };
+  s.targeting = { pts: vol * 15 * clamp((T.icpShare - 0.3) / 0.45, 0, 1), max: 15, label: "Ideal customers among real sign-ups (target 60%+)", val: Math.round(T.icpShare * 100) + "%" };
+  s.forecast = { pts: T.fcErr == null ? 0 : vol * 15 * clamp(1 - T.fcErr / 0.6, 0, 1), max: 15, label: "Forecast accuracy (target within ±20%)", val: T.fcErr == null ? "no forecasts" : Math.round(T.fcErr * 100) + "% average error" };
+  const used = g.spent / BUDGET;
+  s.budget = { pts: used > 1.0001 ? 0 : used >= 0.85 ? 5 : 5 * used / 0.85, max: 5, label: "Budget: use it, never more than €5,000", val: Math.round(used * 100) + "% of €5,000" };
+  const total = Object.values(s).reduce((a, x) => a + x.pts, 0);
+  return { parts: s, total, T };
+}
+
+// reference plan: what a careful senior would do (used to scale the profit score)
+function refPlan(r) {
+  const d = clone(DEFAULTS);
+  d.google = { budget: [150, 250, 300, 200][r], kw: "exact_phrase", neg: true, bid: "high" };
+  d.meta = { budget: [150, 250, 300, 150][r], aud: r === 0 ? "list" : "retarget", obj: "leads", place: "feeds", crea: "testimonial" };
+  d.linkedin = { budget: [0, 100, 100, 0][r], aud: "titles" };
+  d.webinar = { count: [0, 1, 1, 0][r], partner: true };
+  d.referral = { reward: 10 }; d.outreach = { hours: [8, 20, 20, 15][r] }; d.content = { budget: [200, 100, 50, 0][r] };
+  d.strategy = { target: "agency", msg: "trust", offer: "annual", onboarding: r === 0, prod: r === 0 ? "aiedit" : "reuse" };
+  return d;
+}
+function refProfit() { const g = newGame("ref"); for (let r = 0; r < 4; r++) { const d = refPlan(r); d.forecast = 0; commit(g, d); } return totals(g).profit; }
+
+// compact encoding of a game's decisions (used for the class ranking link; the server replays them)
+const ENC = ["google.budget", "google.kw", "google.neg", "google.bid", "meta.budget", "meta.aud", "meta.obj", "meta.place", "meta.crea", "linkedin.budget", "linkedin.aud",
+  "webinar.count", "webinar.partner", "referral.reward", "outreach.hours", "content.budget", "strategy.target", "strategy.msg", "strategy.offer", "strategy.onboarding", "strategy.prod", "forecast"];
+function encodeDecisions(list) { return JSON.stringify(list.map(d => ENC.map(k => { const [a, b] = k.split("."); const v = b ? d[a][b] : d[a]; return typeof v === "boolean" ? (v ? 1 : 0) : v; }))); }
+function decodeDecisions(str) {
+  let arr; try { arr = JSON.parse(str); } catch (e) { return null; }
+  if (!Array.isArray(arr) || arr.length < 1 || arr.length > 4) return null;
+  return arr.map(row => { if (!Array.isArray(row)) row = []; const d = clone(DEFAULTS);
+    ENC.forEach((k, i) => { const [a, b] = k.split("."); let v = row[i]; if (["google.neg", "webinar.partner", "strategy.onboarding"].indexOf(k) >= 0) v = !!v; if (b) d[a][b] = v; else d[a] = v; });
+    return sanitize(d); });
+}
+// replay a list of decisions from a fresh game (the server uses this so scores cannot be faked)
+function replay(team, list) {
+  const g = newGame(team);
+  for (const d of list) { if (g.done) break; if (planCost(g, d) > phaseLimit(g) + 0.01) return { error: "over budget in phase " + (g.phase + 1) }; commit(g, d); }
+  return { g };
+}
+
+const API = { BUDGET, GOAL, FLOOR, TARGET_CAC, PHASE_MAX, TARGET_ICP, PACE, phaseLimit, MAXCAC, HOUR_COST, PHASES, CH, KW, KWSET, BID, AUD, OBJ, PLACE, CREA, LI, PROD, SEGS, SEGN, MSG, FIT, MIX, ARPA, OFFER, ONBOARD_COST, PILOT, PILOT_PAYING_TOTAL, DEFAULTS,
+  newGame, encodeDecisions, decodeDecisions, replay, planCost, planParts, budgetLeft, fitPlan, sanitize, googlePlan, metaPlan, liPlan, runPhase, commit, totals, score, refPlan, refProfit, clone };
+if (typeof module !== "undefined") module.exports = API; else root.DV = API;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script>// Desk Vision v4 — UI
+(function () {
+const M = DV, KEY = "deskvision-v4", RANK_URL = "https://script.google.com/macros/s/AKfycbzKRku6rDLvUov3QrP6vPxuT_e-i4z_Aoav_k4r3S5b9aC8pFMZ5mIbk0jnvDuToQpq7Q/exec";
+let G = null, view = "start", step = 0, lastRes = null, fitMsg = "";
+const $ = s => document.querySelector(s);
+const eur = (x, d) => (x == null || !isFinite(x)) ? "–" : (x < 0 ? "-€" : "€") + Math.abs(x).toLocaleString("en", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 });
+const num = (x, d) => (x == null || !isFinite(x)) ? "–" : x.toLocaleString("en", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 });
+const pct = (x, d) => (x == null || !isFinite(x)) ? "–" : (x * 100).toFixed(d == null ? 1 : d) + "%";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ G, view, step })); } catch (e) {} }
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    const ok = s && s.G && s.G.v === 4 && Array.isArray(s.G.history) && s.G.history.length === s.G.phase && s.G.phase >= 0 && s.G.phase <= 4 && isFinite(s.G.spent) && s.G.spent <= M.BUDGET + 0.01 && s.G.history.every(h => h && h.costs && h.channels && h.decisions);
+    if (!ok) return;
+    G = s.G; G.decisions = M.sanitize(G.decisions); G.done = G.phase >= 4;
+    view = ["start", "dash", "decide", "result", "final"].indexOf(s.view) >= 0 ? s.view : "dash"; step = Math.max(0, Math.min(3, s.step | 0));
+    if (view === "result" && !G.history.length) view = "dash";
+  } catch (e) { G = null; view = "start"; }
+}
+const COL = { navy: "#14213D", brand: "#EA580C", green: "#15803D", red: "#DC2626", blue: "#1D4ED8", grey: "#9CA3AF", amber: "#B45309", line: "#E5E7EB" };
+const CHC = { google: "#257de0", meta: "#f47230", linkedin: "#00b894", webinar: "#f2a600", referral: "#ee7fac", outreach: "#008a17", content: "#6a4ce2" }; // validated categorical order
+
+// ---------------- charts (plain SVG; thin marks, rounded data-ends, solid hairline grid, text in text colours)
+const TX = "#1F2937", TX2 = "#6B7280", GRID = "#E5E7EB", TRACK = "#F1F5F9";
+function niceTop(max, n) { n = n || 4; if (!(max > 0)) return { top: 1, step: 0.25 }; const raw = max / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag;
+  const step = (r <= 1 ? 1 : r <= 2 ? 2 : r <= 2.5 ? 2.5 : r <= 5 ? 5 : 10) * mag; return { top: Math.ceil(max / step - 1e-9) * step, step }; }
+const tw = s => String(s).length * 6.4; // approximate text width at 12px
+function rbar(x, y, w, h, dir) { // bar with 4px rounded data-end, square at the baseline
+  w = Math.max(0, w); const r = Math.min(4, w, h / 2);
+  if (w <= 0.5) return "";
+  return dir === "left" ? `<path d="M${x + w},${y} H${x + r} Q${x},${y} ${x},${y + r} V${y + h - r} Q${x},${y + h} ${x + r},${y + h} H${x + w} Z"/>`
+    : `<path d="M${x},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h - r} Q${x + w},${y + h} ${x + w - r},${y + h} H${x} Z"/>`;
+}
+function barH(rows, o) {
+  o = o || {}; const W = o.w || 460, rh = 30, bh = 16, top = o.line ? 22 : 6;
+  const L = Math.min(190, Math.max(90, ...rows.map(r => tw(r.l) + 14))), R = 70;
+  const vals = rows.map(r => r.v).filter(v => v != null && isFinite(v));
+  const hardMax = o.max || Infinity, dataMax = Math.max(1, ...vals, o.line ? o.line * 1.2 : 0);
+  const { top: max } = niceTop(Math.min(dataMax, hardMax));
+  const H = top + rows.length * rh + 4, X = v => L + (W - L - R) * Math.min(v, max) / max;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  rows.forEach((r, i) => {
+    const y = top + i * rh, by = y + (rh - bh) / 2, v = r.v;
+    s += `<text x="${L - 10}" y="${y + rh / 2 + 4}" text-anchor="end" font-size="12" fill="${TX}">${esc(r.l)}</text>`;
+    s += `<rect x="${L}" y="${by}" width="${W - L - R}" height="${bh}" rx="4" fill="${TRACK}"/>`;
+    if (v == null || !isFinite(v)) { s += `<text x="${L + 8}" y="${y + rh / 2 + 4}" font-size="11.5" fill="${TX2}">${esc(r.na || "–")}</text>`; return; }
+    s += `<g fill="${r.c || COL.brand}"><title>${esc(r.l)}: ${esc(o.fmt ? o.fmt(v) : num(v))}</title>${rbar(L, by, X(v) - L, bh)}</g>`;
+    s += `<text x="${X(v) + 6}" y="${y + rh / 2 + 4}" font-size="12" font-weight="600" fill="${TX}">${esc(o.fmt ? o.fmt(v) : num(v))}${v > max ? " ›" : ""}</text>`;
+  });
+  if (o.line && o.line <= max) { const lx = X(o.line); s += `<line x1="${lx}" x2="${lx}" y1="${top - 4}" y2="${H - 2}" stroke="${COL.red}" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${lx}" y="${top - 8}" text-anchor="middle" font-size="11" font-weight="600" fill="${COL.red}">${esc(o.lineLabel || "")}</text>`; }
+  return s + "</svg>";
+}
+function lineChart(labels, series, o) {
+  o = o || {}; const W = o.w || 460, H = o.h || 230, L = 52, R = 26, T = 22, B = 30, n = labels.length;
+  const all = series.flatMap(s => s.v.filter(v => v != null && isFinite(v))).concat(o.goal ? [o.goal] : []);
+  const { top: max, step } = niceTop(Math.max(1, ...all) * 1.08);
+  const X = i => L + (W - L - R) * (n === 1 ? 0.5 : i / (n - 1)), Y = v => T + (H - T - B) * (1 - v / max);
+  const f = o.fmt || (v => num(v));
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  for (let v = 0; v <= max + 1e-9; v += step) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${GRID}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${TX2}">${esc(f(v))}</text>`;
+  labels.forEach((l, i) => s += `<text x="${X(i)}" y="${H - 9}" text-anchor="${n > 1 && i === 0 ? "start" : n > 1 && i === n - 1 ? "end" : "middle"}" font-size="11.5" fill="${TX2}">${esc(l)}</text>`);
+  if (o.goal) s += `<line x1="${L}" x2="${W - R}" y1="${Y(o.goal)}" y2="${Y(o.goal)}" stroke="${COL.red}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W - R}" y="${Y(o.goal) - 6}" text-anchor="end" font-size="11" font-weight="600" fill="${COL.red}">${esc(o.goalLabel || "goal")}</text>`;
+  series.forEach((se, k) => {
+    const pts = se.v.map((v, i) => v == null || !isFinite(v) ? null : [X(i), Y(v), v, i]).filter(Boolean);
+    if (k === 0 && pts.length > 1 && !se.dash) s += `<path d="M${pts[0][0]},${Y(0)} ${pts.map(p => "L" + p[0] + "," + p[1]).join(" ")} L${pts[pts.length - 1][0]},${Y(0)} Z" fill="${se.c}" opacity="0.08"/>`;
+    if (pts.length > 1) s += `<polyline fill="none" stroke="${se.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${se.dash ? 'stroke-dasharray="5 4"' : ""} points="${pts.map(p => p[0] + "," + p[1]).join(" ")}"/>`;
+    pts.forEach(p => { s += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${se.c}" stroke="#fff" stroke-width="2"><title>${esc((se.name ? se.name + " · " : "") + labels[p[3]] + ": " + f(p[2]))}</title></circle>`;
+      if (se.label !== false && (k === 0 || se.labelAll) && (!o.lastOnly || p[3] === n - 1) && !(o.skipZero && p[2] === 0)) { const above = !se.below; s += `<text x="${p[0]}" y="${above ? p[1] - 10 : p[1] + 18}" text-anchor="${p[3] === 0 && n > 1 ? "start" : p[3] === n - 1 && n > 1 ? "end" : "middle"}" font-size="11.5" font-weight="600" fill="${TX}">${esc(f(p[2]))}</text>`; } });
+  });
+  return s + "</svg>" + (series.length > 1 || o.legend ? `<div class="legend">${series.map(se => `<span><i style="background:${se.c}${se.dash ? ";height:3px;vertical-align:3px" : ""}"></i>${esc(se.name || "")}</span>`).join("")}</div>` : "");
+}
+function funnel(steps, o) {
+  o = o || {}; const W = o.w || 460, rh = 46, bh = 22, L = 140, R = 64, max = steps[0].v || 1, H = steps.length * rh;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  steps.forEach((st, i) => {
+    const y = i * rh, w = Math.max(4, (W - L - R) * (st.v || 0) / max), last = i === steps.length - 1;
+    s += `<text x="${L - 10}" y="${y + 16}" text-anchor="end" font-size="12" fill="${TX}">${esc(st.l)}</text>`;
+    s += `<rect x="${L}" y="${y + 4}" width="${W - L - R}" height="${bh}" rx="4" fill="${TRACK}"/><g fill="${last ? COL.brand : COL.navy}"><title>${esc(st.l)}: ${num(st.v)}</title>${rbar(L, y + 4, w, bh)}</g>`;
+    s += `<text x="${L + w + 8}" y="${y + 19}" font-size="12.5" font-weight="700" fill="${TX}">${num(st.v, i === steps.length - 1 ? 1 : 0)}</text>`;
+    if (i > 0) s += `<text x="${L - 10}" y="${y + 31}" text-anchor="end" font-size="11" fill="${TX2}">${pct(steps[i - 1].v ? st.v / steps[i - 1].v : 0, 1)} of the step above</text>`;
+  });
+  return s + "</svg>";
+}
+// two measures with different units: two small panels sharing the channel labels (never a dual axis)
+function pairBars(rows, o) {
+  const W = o.w || 480, rh = 28, bh = 14, T = 22, L = Math.min(150, Math.max(90, ...rows.map(r => tw(r.l) + 12))), gap = 16, pw = (W - L - gap) / 2 - 40;
+  const ma = niceTop(Math.max(1, ...rows.map(r => r.a))).top, mb = niceTop(Math.max(1, ...rows.map(r => r.b))).top, H = T + rows.length * rh + 4;
+  const xa = L, xb = L + pw + 40 + gap;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"><text x="${xa}" y="13" font-size="11.5" font-weight="700" fill="${TX2}">${esc(o.a)}</text><text x="${xb}" y="13" font-size="11.5" font-weight="700" fill="${TX2}">${esc(o.b)}</text>`;
+  rows.forEach((r, i) => {
+    const y = T + i * rh, by = y + (rh - bh) / 2, wa = pw * r.a / ma, wb = pw * r.b / mb;
+    s += `<text x="${L - 10}" y="${y + rh / 2 + 4}" text-anchor="end" font-size="12" fill="${TX}">${esc(r.l)}</text>`;
+    s += `<g fill="#94A3B8"><title>${esc(r.l)} cost: ${eur(r.a)}</title>${rbar(xa, by, wa, bh)}</g><text x="${xa + Math.max(wa, 0) + 5}" y="${y + rh / 2 + 4}" font-size="11.5" fill="${TX}">${eur(r.a)}</text>`;
+    s += `<g fill="${COL.brand}"><title>${esc(r.l)} paying: ${num(r.b, 1)}</title>${rbar(xb, by, wb, bh)}</g><text x="${xb + Math.max(wb, 0) + 5}" y="${y + rh / 2 + 4}" font-size="11.5" font-weight="600" fill="${TX}">${num(r.b, 1)}</text>`;
+  });
+  return s + `<line x1="${xa}" x2="${xa}" y1="${T}" y2="${H - 4}" stroke="${GRID}"/><line x1="${xb}" x2="${xb}" y1="${T}" y2="${H - 4}" stroke="${GRID}"/></svg>`;
+}
+function barDiv(rows, o) { // diverging bars around zero: green profit, red loss
+  o = o || {}; const W = o.w || 460, rh = 30, bh = 16, L = Math.min(190, Math.max(90, ...rows.map(r => tw(r.l) + 14))), pad = 64;
+  const mx = niceTop(Math.max(1, ...rows.map(r => Math.abs(r.v || 0)))).top, hasNeg = rows.some(r => (r.v || 0) < 0), hasPos = rows.some(r => (r.v || 0) > 0);
+  const span = W - L - pad * (hasNeg && hasPos ? 2 : 1), mid = hasNeg && hasPos ? L + pad + span / 2 : hasNeg ? W - 12 : L, half = hasNeg && hasPos ? span / 2 : span;
+  const X = v => mid + half * v / mx, H = rows.length * rh + 22;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  rows.forEach((r, i) => {
+    const y = 4 + i * rh, by = y + (rh - bh) / 2, v = r.v || 0, w = Math.abs(X(v) - mid);
+    s += `<text x="${L - 10}" y="${y + rh / 2 + 4}" text-anchor="end" font-size="12" fill="${TX}">${esc(r.l)}</text>`;
+    s += `<g fill="${v >= 0 ? COL.green : COL.red}"><title>${esc(r.l)}: ${eur(v)}</title>${v >= 0 ? rbar(mid, by, w, bh) : rbar(mid - w, by, w, bh, "left")}</g>`;
+    s += `<text x="${v >= 0 ? mid + w + 6 : mid - w - 6}" y="${y + rh / 2 + 4}" text-anchor="${v >= 0 ? "start" : "end"}" font-size="12" font-weight="600" fill="${TX}">${eur(v)}</text>`;
+  });
+  return s + `<line x1="${mid}" x2="${mid}" y1="0" y2="${H - 16}" stroke="#94A3B8"/><text x="${mid}" y="${H - 3}" text-anchor="middle" font-size="10.5" fill="${TX2}">€0</text></svg>`;
+}
+
+// ---------------- helpers
+function kpiCard(label, value, sub, cls, prog) {
+  const meter = prog ? `<div class="kbar"><i style="width:${Math.max(0, Math.min(100, prog.p * 100))}%;background:${prog.c}"></i>${(prog.marks || []).map(m => `<b style="left:${m * 100}%"></b>`).join("")}</div>` : "";
+  return `<div class="card kpi"><div class="l">${label}</div><div class="v ${cls || ""}">${value}</div>${meter}<div class="s muted">${sub}</div></div>`;
+}
+function verdict(c) {
+  if (!c) return ["–", "t-none"];
+  if ((c.spend || 0) + (c.timeCost || 0) <= 0) return c.paying > 0.5 ? ["Free", "t-scale"] : ["–", "t-none"];
+  const cac = c.paying > 0.5 ? (c.spend + (c.timeCost || 0)) / c.paying : null;
+  if (cac == null) return ["Cut / fix", "t-cut"];
+  if (cac <= M.MAXCAC / 2) return ["Scale", "t-scale"];
+  if (cac <= M.MAXCAC) return ["Hold", "t-hold"];
+  if (cac <= M.MAXCAC * 2) return ["Fix", "t-fix"];
+  return ["Cut", "t-cut"];
+}
+const H_ = { imp: "Impressions: how often the ad was shown", ctr: "CTR = clicks ÷ impressions × 100", cpc: "CPC = spend ÷ clicks", cpm: "CPM = spend ÷ impressions × 1,000", cpl: "Cost per sign-up = spend ÷ sign-ups", icp: "Ideal % = ideal-customer sign-ups ÷ real sign-ups", cac: "CAC = spend ÷ new paying customers (outreach includes founder time)", fake: "Fake sign-ups: throwaway emails, bots" };
+function channelTable(chs, title, extra) {
+  let tot = { cost: 0, imp: 0, clicks: 0, su: 0, icp: 0, paying: 0, fake: 0 };
+  let h = `<table><tr><th>Channel</th><th title="Cash spent; founder outreach shows founder time (€45 per hour)">Cost</th><th title="${H_.imp}">Impr.</th><th title="${H_.ctr}">CTR</th><th title="${H_.cpc}">CPC</th><th title="${H_.cpm}">CPM</th><th>Sign-ups</th><th title="${H_.fake}">Fake</th><th title="${H_.cpl}">Cost / sign-up</th><th title="${H_.icp}">Ideal %</th><th>Paying</th><th title="${H_.cac}">CAC</th><th>Call</th></tr>`;
+  M.CH.forEach(ch => {
+    const c = chs[ch.id]; if (!c) return;
+    const paid = ch.kind === "paid", cost = (c.spend || 0) + (c.timeCost || 0), real = c.su - (c.fake || 0);
+    tot.cost += cost; tot.imp += paid ? (c.imp || 0) : 0; tot.su += c.su; tot.icp += c.icp; tot.paying += c.paying; tot.fake += c.fake || 0;
+    const v = verdict(c), cac = c.paying > 0.5 ? cost / c.paying : null;
+    h += `<tr><td><b style="color:${CHC[ch.id]}">●</b> ${ch.name}</td><td>${eur(cost)}${c.timeCost ? `<br><small class="muted">${num(c.hours)} h founder time</small>` : ""}</td>
+      <td>${paid ? num(c.imp) : "–"}</td><td>${paid && c.imp ? pct(c.clicks / c.imp, 2) : "–"}</td><td>${paid && c.clicks ? eur(c.spend / c.clicks, 2) : "–"}</td><td>${paid && c.imp ? eur(c.spend / c.imp * 1000, 2) : "–"}</td>
+      <td>${num(c.su)}</td><td class="${c.fake > 2 ? "bad" : ""}">${num(c.fake || 0)}</td><td>${c.su >= 0.5 && cost > 0 ? eur(cost / c.su, 2) : "–"}</td><td>${real >= 0.5 ? pct(c.icp / real, 0) : "–"}</td><td><b>${num(c.paying, 1)}</b></td>
+      <td class="${cac == null ? "" : cac <= M.MAXCAC ? "good" : "bad"}"><b>${eur(cac)}</b></td><td><span class="tag ${v[1]}">${v[0]}</span></td></tr>`;
+  });
+  if (extra && extra.late > 0.05) { tot.paying += extra.late; h += `<tr><td class="muted">Clubs that tested last phase and paid now</td><td>–</td><td colspan="8"></td><td><b>${num(extra.late, 1)}</b></td><td></td><td></td></tr>`; }
+  if (extra && extra.shared > 0) { tot.cost += extra.shared; h += `<tr><td class="muted">Shared costs: creatives, onboarding fix, editing time</td><td>${eur(extra.shared)}</td><td colspan="11"></td></tr>`; }
+  const tcac = tot.paying > 0.5 ? tot.cost / tot.paying : null;
+  h += `<tr class="tot"><td>Total</td><td>${eur(tot.cost)}</td><td>${num(tot.imp)}</td><td></td><td></td><td></td><td>${num(tot.su)}</td><td>${num(tot.fake)}</td><td>${tot.su >= 0.5 ? eur(tot.cost / tot.su, 2) : "–"}</td><td>${tot.su - tot.fake >= 0.5 ? pct(tot.icp / (tot.su - tot.fake), 0) : "–"}</td><td>${num(tot.paying, 1)}</td><td class="${tcac != null && tcac <= 65 ? "good" : "bad"}">${eur(tcac)}</td><td></td></tr>`;
+  return (title ? `<h3>${title}</h3>` : "") + `<div style="overflow-x:auto">${h}</table></div><div class="legend">Hover the column names for the formulas. Costs here include founder time, so the total CAC is the full cost per customer. Call: Scale under €33 · Hold €33–65 · Fix €65–130 · Cut above.</div>`;
+}
+function extraOf(h) { return h ? { late: h.clubLate || 0, lateValue: h.lateValue || 0, shared: h.fixed + (h.time ? h.time.creatives : 0) } : null; }
+function pilotChannels() { const o = {}; M.CH.forEach(ch => { const p = M.PILOT[ch.id]; o[ch.id] = Object.assign({ fake: p.fake || 0 }, p); if (ch.id === "outreach") { o[ch.id].timeCost = p.hours * M.HOUR_COST; } }); return o; }
+function cacRows(chs) { return M.CH.map(ch => { const c = chs[ch.id]; const cost = c ? c.spend + (c.timeCost || 0) : 0; const v = c && c.paying > 0.5 ? cost / c.paying : null; return { l: ch.name, v, c: v != null && v <= 65 ? COL.green : COL.red, na: cost > 0 ? "no paying customers" : "not used" }; }); }
+
+// ---------------- profit views (is it paying off?)
+// profit of each channel = value of the customers it brought − what it cost (cash + team time)
+function channelProfitRows(chs, extra) {
+  const rows = M.CH.map(ch => { const c = chs[ch.id] || {}; const cost = (c.spend || 0) + (c.timeCost || 0), value = c.value || 0;
+    return { id: ch.id, l: ch.name, cost, paying: c.paying || 0, value, profit: value - cost, ratio: cost > 0 ? value / cost : null }; });
+  if (extra && extra.late > 0.05) rows.push({ id: "late", l: "Clubs deciding late", cost: 0, paying: extra.late, value: extra.lateValue, profit: extra.lateValue, ratio: null });
+  if (extra && (extra.shared || 0) > 0) rows.push({ id: "shared", l: "Shared costs", cost: extra.shared, paying: 0, value: 0, profit: -extra.shared, ratio: null });
+  return rows;
+}
+function ratioTag(r) {
+  if (r.cost <= 0 && r.paying < 0.05) return '<span class="tag t-none">not used</span>';
+  if (r.id === "late") return '<span class="tag t-scale">extra value</span>';
+  if (r.id === "shared") return '<span class="tag t-none">needed for all</span>';
+  if (r.ratio == null) return '<span class="tag t-scale">free</span>';
+  if (r.ratio >= 3) return '<span class="tag t-scale">Safe profit</span>';
+  if (r.ratio >= 1) return '<span class="tag t-fix">Thin profit</span>';
+  return '<span class="tag t-cut">Loss</span>';
+}
+function profitTable(rows) {
+  rows = rows.filter(r => r.cost > 0 || r.paying > 0.05);
+  const t = rows.reduce((a, r) => ({ cost: a.cost + r.cost, paying: a.paying + r.paying, value: a.value + r.value, profit: a.profit + r.profit }), { cost: 0, paying: 0, value: 0, profit: 0 });
+  return `<div style="overflow-x:auto"><table><tr><th>Channel</th><th title="Cash + team time">Cost</th><th>Paying</th><th title="Lifetime value of one customer = monthly price × 80% margin ÷ monthly churn">Value per customer</th><th title="Paying customers × value per customer">Value created</th><th title="Value created − cost">Profit / loss</th><th title="LTV : CAC = value created ÷ cost. Seniors want at least 3 : 1">LTV : CAC</th><th>Verdict</th></tr>
+  ${rows.map(r => `<tr><td>${r.id in CHC ? `<b style="color:${CHC[r.id]}">●</b> ` : ""}${esc(r.l)}</td><td>${eur(r.cost)}</td><td>${num(r.paying, 1)}</td><td>${r.paying > 0.05 ? eur(r.value / r.paying) : "–"}</td><td>${eur(r.value)}</td>
+  <td class="${r.profit >= 0 ? "good" : "bad"}"><b>${eur(r.profit)}</b></td><td>${r.ratio == null ? "–" : r.ratio.toFixed(1) + " : 1"}</td><td>${ratioTag(r)}</td></tr>`).join("")}
+  <tr class="tot"><td>Total</td><td>${eur(t.cost)}</td><td>${num(t.paying, 1)}</td><td>${t.paying > 0.05 ? eur(t.value / t.paying) : "–"}</td><td>${eur(t.value)}</td><td class="${t.profit >= 0 ? "good" : "bad"}">${eur(t.profit)}</td><td>${t.cost > 0 ? (t.value / t.cost).toFixed(1) + " : 1" : "–"}</td><td></td></tr></table></div>
+  <div class="legend">Value = what these customers are worth over their whole subscription (LTV). Safe profit: LTV : CAC of 3 : 1 or better. Thin profit: 1–3 : 1, risky because LTV is a forecast. Loss: below 1 : 1. Channels you did not use are hidden.</div>`;
+}
+// profit & loss statement, one column per phase
+function pnlTable(H) {
+  const cols = H.map((h, i) => "P" + (i + 1) + " " + M.PHASES[i].name);
+  const sum = f => H.reduce((a, h) => a + f(h), 0);
+  const line = (label, f, o) => { o = o || {}; const vals = H.map(f), tot = o.noTotal ? null : (o.total ? o.total() : vals.reduce((a, x) => a + (x || 0), 0));
+    const fmt = o.fmt || (v => eur(v)); return `<tr class="${o.cls || ""}"><td>${o.indent ? "&nbsp;&nbsp;&nbsp;" : ""}${label}</td>${vals.map(v => `<td class="${o.sign && v != null ? (v >= 0 ? "good" : "bad") : ""}">${fmt(v)}</td>`).join("")}<td class="${o.sign && tot != null ? (tot >= 0 ? "good" : "bad") : ""}"><b>${tot == null ? "" : fmt(tot)}</b></td></tr>`; };
+  const cost = k => h => h.costs[k];
+  let cum = 0; const cumP = H.map(h => (cum += h.profit));
+  return `<div style="overflow-x:auto"><table><tr><th>Profit &amp; loss</th>${cols.map(c => `<th>${esc(c)}</th>`).join("")}<th>Total</th></tr>
+   ${line("New paying customers", h => h.newPaying, { fmt: v => num(v, 1) })}
+   ${line("New monthly revenue (MRR)", h => h.mrr)}
+   ${line("<b>Customer value created (LTV)</b>", h => h.ltv, { cls: "tot" })}
+   ${line("Google Ads", cost("google"), { indent: 1 })}${line("Meta Ads", cost("meta"), { indent: 1 })}${line("LinkedIn Ads", cost("linkedin"), { indent: 1 })}
+   ${line("Webinars", cost("webinar"), { indent: 1 })}${line("Referral rewards", cost("referral"), { indent: 1 })}${line("Content", cost("content"), { indent: 1 })}
+   ${line("Ad creatives", cost("creatives"), { indent: 1 })}${line("Onboarding fix", cost("onboarding"), { indent: 1 })}
+   ${line("<b>Cash spent</b>", h => h.cash, { cls: "tot" })}
+   ${line("Team time (founder hours, creative editing)", h => h.timeCost, { indent: 1 })}
+   ${line("<b>Profit (value − cash − time)</b>", h => h.profit, { cls: "tot", sign: 1 })}
+   ${line("Profit, cumulative", (h, i) => cumP[H.indexOf(h)], { sign: 1, noTotal: 1 })}
+   ${line("Cash CAC (cash ÷ paying)", h => h.cac, { total: () => sum(h => h.newPaying) > 0.5 ? sum(h => h.cash) / sum(h => h.newPaying) : null })}
+   ${line("LTV : CAC", h => h.roi, { fmt: v => v == null ? "–" : v.toFixed(1) + " : 1", total: () => { const c = sum(h => h.cash + h.timeCost); return c > 0 ? sum(h => h.ltv) / c : null; } })}
+   ${line("Months until costs are paid back", h => h.payback, { fmt: v => v == null ? "–" : v.toFixed(1), total: () => { const gm = sum(h => h.mrr) * 0.8; return gm > 0 ? sum(h => h.cash + h.timeCost) / gm : null; } })}
+   </table></div><div class="legend">Payback = cash + time ÷ (new monthly revenue × 80% margin). LTV is future money; cash is spent today.</div>`;
+}
+function cumChart(H) {
+  const labels = ["Start"].concat(H.map((h, i) => "P" + (i + 1)));
+  let a = 0, c = 0; const val = [0].concat(H.map(h => (a += h.ltv))), cost = [0].concat(H.map(h => (c += h.cash + h.timeCost)));
+  return lineChart(labels, [{ c: COL.green, v: val, name: "Customer value created (cumulative)" }, { c: COL.red, v: cost, below: true, labelAll: true, name: "Cash + team time spent (cumulative)" }], { w: 600, h: 250, skipZero: true, fmt: v => "€" + (v >= 1000 ? (v / 1000).toFixed(1) + "k" : Math.round(v)) });
+}
+// how each channel's cost per customer moved, phase by phase
+function trendTable(H) {
+  const P = pilotChannels(), cols = [{ n: "Pilot", ch: P }].concat(H.map((h, i) => ({ n: "P" + (i + 1), ch: h.channels })));
+  const cac = c => { if (!c) return null; const cost = (c.spend || 0) + (c.timeCost || 0); return c.paying > 0.5 ? cost / c.paying : cost > 0 ? Infinity : null; };
+  // (free = customers came without any cost, e.g. referrals with no reward)
+  const cell = (v, prev) => { if (v == null) return '<td class="muted">–</td>'; if (v === Infinity) return '<td class="bad">no customers</td>'; if (v === 0) return '<td class="good">free</td>';
+    const arrow = prev != null && prev !== Infinity ? (v < prev * 0.95 ? ' <span class="good">▼</span>' : v > prev * 1.05 ? ' <span class="bad">▲</span>' : "") : "";
+    return `<td class="${v <= 65 ? "good" : "bad"}">${eur(v)}${arrow}</td>`; };
+  return `<div style="overflow-x:auto"><table><tr><th>CAC by channel</th>${cols.map(c => `<th>${c.n}</th>`).join("")}<th>Paying, all phases</th></tr>
+   ${M.CH.map(ch => `<tr><td><b style="color:${CHC[ch.id]}">●</b> ${ch.name}</td>${cols.map((c, i) => cell(cac(c.ch[ch.id]), i ? cac(cols[i - 1].ch[ch.id]) : null)).join("")}<td>${num(H.reduce((a, h) => a + h.channels[ch.id].paying, 0), 1)}</td></tr>`).join("")}
+   </table></div><div class="legend">Cost per paying customer, including founder time. ▼ cheaper than the phase before, ▲ more expensive. Green: under the €65 limit.</div>`;
+}
+function rankLink(label, cls) {
+  if (!RANK_URL || !G || !G.history.length) return "";
+  const q = "?action=submit&team=" + encodeURIComponent(G.team) + "&id=" + encodeURIComponent(G.id || "x") + "&d=" + encodeURIComponent(M.encodeDecisions(G.history.map(h => h.decisions)));
+  return `<a class="btn ${cls || ""}" href="${esc(RANK_URL + q)}" target="_blank" rel="noopener">${label}</a>`;
+}
+
+// ---------------- header
+function header() {
+  const left = M.BUDGET - (G ? G.spent : 0), done = G ? G.history.length : 0;
+  const ph = ['<span class="ph done">Pilot ✓</span>'].concat(M.PHASES.map((p, i) => `<span class="ph ${i < done ? "done" : i === (G ? G.phase : -1) && !G.done ? "now" : ""}">${i + 1}. ${p.name}</span>`)).join("");
+  return `<div class="top"><div class="logo">Desk <span>Vision</span></div><div class="team">${G ? esc(G.team) : ""}</div><div class="phases">${ph}</div>
+    <div class="money"><div class="lbl">Founder budget left</div><div class="val">${eur(left)} <small style="font-size:12px;color:#CBD5E1">of €5,000</small></div><div class="bar"><i style="width:${Math.max(0, left / M.BUDGET * 100)}%"></i></div></div>
+    ${RANK_URL ? `<a class="btn ghost" href="${esc(RANK_URL)}" target="_blank" rel="noopener">Class ranking</a>` : ""}${G ? '<button class="btn ghost" id="restart">Restart</button>' : ""}</div>`;
+}
+
+// ---------------- start
+function vStart() {
+  const P = M.PHASES, pace = M.PACE;
+  return `<div class="wrap"><div class="card letter">
+  <div class="kicker">Letter from the founders</div><h1>Win the January transfer window</h1>
+  <p>Agents Desk is software for football agents: AI player search, players without an agent, deal maths. Our 14-day <b>pilot</b> in November is done: €2,697 spent, <b>56 paying customers</b>, €48 per customer. Now the January transfer window is coming, the month when agents need us most.</p>
+  <p>You are our marketing team. You get <b>€5,000</b> for the whole window. We release it per phase: <b>at most €2,500 in one phase</b>. Spend it on Google, Meta, LinkedIn, webinars, referrals, founder outreach and content.</p>
+  <h3 style="margin-top:14px">Our targets for you</h3>
+  <table style="margin:6px 0 4px"><tr><th>What</th><th>Minimum</th><th>Target</th><th>Why</th></tr>
+   <tr><td>New paying customers</td><td>60</td><td><b>100</b></td><td style="white-space:normal;text-align:left">The pilot got 56 in two weeks. The window is 7 weeks with more demand.</td></tr>
+   <tr><td>Cost per paying customer (CAC)</td><td>€65</td><td><b>€50</b></td><td style="white-space:normal;text-align:left">A customer is worth about €194 (monthly plan). We want value at least 3× the cost.</td></tr>
+   <tr><td>Ideal customers (agents, agencies, clubs)</td><td>40%</td><td><b>60%+</b></td><td style="white-space:normal;text-align:left">Fans and bots sign up, but never pay.</td></tr>
+   <tr><td>Your forecast</td><td></td><td><b>±20%</b></td><td style="white-space:normal;text-align:left">A senior says the number before spending.</td></tr></table>
+  <h3 style="margin-top:14px">How the window works</h3>
+  <table style="margin:6px 0 4px"><tr><th>Phase</th><th>Dates</th><th>Demand vs pilot</th><th>Share of the window's demand</th><th>What happens</th></tr>
+   <tr><td>Pilot (done)</td><td>16–29 Nov</td><td>1.0×</td><td>–</td><td style="white-space:normal;text-align:left">Our test. Its data is on your first dashboard.</td></tr>
+   ${P.map((p, i) => `<tr><td>${i + 1}. ${p.name}</td><td>${p.dates}</td><td>${p.demand.toFixed(1)}×</td><td>${Math.round(pace[i] * 100)}%</td><td style="white-space:normal;text-align:left">${["Christmas holidays: agents are offline. Cheap time to prepare.", "The transfer window opens on 2 January. Searches jump.", "Most deals are negotiated now. A competitor arrives.", "Deadline day is 2 February. Clubs make their final decisions."][i]}</td></tr>`).join("")}</table>
+  <p class="muted">Every phase: read the dashboard, decide, forecast, run, then see what happened and adjust. Your score (100 points): paying customers 25 · cost per customer 20 · profit 20 · ideal customers 15 · forecast 15 · budget 5.</p>
+  <div class="lbl2">Team name</div><div class="row"><input type="text" id="teamname" placeholder="e.g. Team 3" maxlength="30"><button class="btn" id="go">Start</button></div></div></div>`;
+}
+// ---------------- dashboard
+function vDash() {
+  const r = G.phase, P = M.PHASES[r], H = G.history, T = M.totals(G);
+  const last = H.length ? H[H.length - 1].channels : pilotChannels(), lastName = H.length ? "Phase " + H.length + ": " + M.PHASES[H.length - 1].name : "Pilot (14 days, 16–29 Nov)";
+  const lf = H.length ? H[H.length - 1] : { visits: 5890, su: 316, active: 133, newPaying: 56, icpSu: 166 };
+  const labels = ["Pilot"].concat(M.PHASES.map((p, i) => "P" + (i + 1)));
+  let cum = 0; const cumV = [0].concat(M.PHASES.map((p, i) => i < H.length ? (cum += H[i].newPaying) : null));
+  const cacV = [null].concat(M.PHASES.map((p, i) => i < H.length && H[i].newPaying ? H[i].cash / H[i].newPaying : null)); cacV[0] = 2697 / 56;
+  const kpis = [
+    ["New paying customers", num(T.paying, 0), "target 100 · minimum 60", T.paying >= 100 ? "good" : H.length === 4 && T.paying < 60 ? "bad" : "", { p: T.paying / 100, c: T.paying >= 100 ? COL.green : COL.brand, marks: [0.6] }],
+    ["Cost per customer (CAC)", T.cac == null ? "–" : eur(T.cac), "target €50 · limit €65", T.cac == null ? "" : T.cac <= 50 ? "good" : T.cac <= 65 ? "warn" : "bad", T.cac == null ? null : { p: T.cac / 100, c: T.cac <= 50 ? COL.green : T.cac <= 65 ? COL.amber : COL.red, marks: [0.5, 0.65] }],
+    ["Profit so far", eur(T.profit), "customer value − costs", T.profit >= 0 ? "good" : "bad"],
+    ["Sign-ups", num(T.su), "fake: " + num(T.fake), ""],
+    ["Ideal customers", H.length ? pct(T.icpShare, 0) : "–", "of real sign-ups · target 60%", !H.length ? "" : T.icpShare >= 0.6 ? "good" : T.icpShare >= 0.4 ? "warn" : "bad", H.length ? { p: T.icpShare, c: T.icpShare >= 0.6 ? COL.green : COL.amber, marks: [0.6] } : null],
+    ["Budget spent", eur(G.spent), "of €5,000", G.spent > 5000 ? "bad" : "", { p: G.spent / 5000, c: COL.navy }]];
+  const demand = M.PHASES.map(p => p.demand);
+  return `<div class="wrap">
+  <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:12px"><div><div class="kicker">Dashboard · before phase ${r + 1}</div><h1>${P.name} <span class="muted" style="font-size:16px;font-weight:400">${P.dates}</span></h1></div>
+  <button class="btn" id="todecide">Make your decisions →</button></div>
+  <div class="grid g6">${kpis.map(k => kpiCard(k[0], k[1], k[2], k[3], k[4])).join("")}</div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>New paying customers, cumulative</h3>${lineChart(labels, [{ c: COL.brand, v: cumV }], { goal: 100, goalLabel: "target 100" })}</div>
+    <div class="card"><h3>Cost per customer (CAC) by phase</h3>${lineChart(labels, [{ c: COL.navy, v: cacV }], { goal: 50, goalLabel: "target €50", fmt: v => "€" + Math.round(v) })}</div>
+    <div class="card"><h3>Funnel · ${lastName}</h3>${funnel([{ l: "Website visits", v: lf.visits }, { l: "Sign-ups", v: lf.su }, { l: "Active (first AI search)", v: lf.active }, { l: "Paying customers", v: lf.newPaying }])}</div>
+  </div>
+  <div class="card" style="margin-top:14px">${channelTable(last, "Channel report · " + lastName, H.length ? extraOf(H[H.length - 1]) : null)}</div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>CAC by channel · ${lastName}</h3>${barH(cacRows(last), { line: 65, lineLabel: "€65 limit", fmt: v => "€" + Math.round(v), max: 400 })}</div>
+    <div class="card"><h3>Market news for this phase</h3>${P.news.map(n => `<div class="news">${esc(n)}</div>`).join("")}
+      <div class="lbl2">Demand by phase (1.0 = pilot)</div>${barH(M.PHASES.map((p, i) => ({ l: (i + 1) + ". " + p.name, v: p.demand, c: i === r ? COL.brand : "#CBD5E1" })), { fmt: v => v.toFixed(1) + "×", max: 2 })}</div>
+    <div class="card"><h3>What a senior checks first</h3>
+      <div class="hint" style="margin-bottom:8px"><b>1. The chain to the end.</b> Cheap clicks and cheap sign-ups mean nothing if they do not become paying customers. Look at CAC.</div>
+      <div class="hint" style="margin-bottom:8px"><b>2. Who arrives.</b> Ideal % and fake sign-ups tell you if you are reaching agents or fans and bots.</div>
+      <div class="hint" style="margin-bottom:8px"><b>3. The last euro.</b> Every channel gets more expensive as you push it. Google is limited by searches, Meta and LinkedIn by audience size.</div>
+      <div class="hint"><b>4. Timing.</b> This phase has demand ${P.demand.toFixed(1)}× the pilot. ${r === 0 ? "Holidays: cheap phase to prepare (onboarding, creatives, content)." : r === 2 ? "The biggest phase: most deals happen now." : ""}</div></div>
+  </div>
+  ${H.length ? `<h2 style="margin:22px 0 10px">Is it paying off so far?</h2>
+  <div class="grid g2"><div class="card"><h3>Value created vs money spent</h3>${cumChart(H)}</div><div class="card"><h3>Profit by channel, all phases so far</h3>${barDiv(channelProfitRows(sumChannels(), sumExtra()).filter(x => x.cost > 0 || x.paying > 0.05).map(x => ({ l: x.l, v: x.profit })), { w: 600 })}</div></div>
+  <div class="grid g2" style="margin-top:14px"><div class="card">${pnlTable(H)}</div><div class="card">${trendTable(H)}</div></div>` : ""}
+  </div>`;
+}
+
+// ---------------- decisions
+const STEPS = ["Google Ads", "Meta Ads", "LinkedIn & owned channels", "Strategy & forecast"];
+function opt(name, val, cur, title, sub) { return `<label class="opt ${cur === val ? "sel" : ""}"><input type="radio" name="${name}" value="${val}" ${cur === val ? "checked" : ""}><b>${title}</b>${sub ? `<small>${sub}</small>` : ""}</label>`; }
+function slider(id, val, max, stepv) { return `<div class="row"><input type="range" id="${id}" min="0" max="${max}" step="${stepv || 25}" value="${val}"><div class="amount" style="min-width:90px;text-align:right">${eur(+val)}</div></div>`; }
+function pacing() {
+  const r = G.phase, left = M.budgetLeft(G), rest = M.PACE.slice(r).reduce((a, x) => a + x, 0);
+  return { rec: rest > 0 ? left * M.PACE[r] / rest : left, limit: M.phaseLimit(G), left };
+}
+function planBar() {
+  const d = G.decisions, cost = M.planCost(G, d), pc = pacing(), afterLeft = pc.left - cost, over = cost > pc.limit + 0.01;
+  const warn = over ? `Over this phase's limit of ${eur(pc.limit)}.` : cost > pc.rec * 1.6 && G.phase < 3 ? `You plan ${eur(cost)} but this phase has only ${Math.round(M.PACE[G.phase] * 100)}% of the window's demand. Will enough money be left for later phases?` : cost < pc.rec * 0.4 && pc.left > 200 ? "You plan to spend little. Unspent money earns nothing." : "";
+  return `<div class="plan grid g4"><div><div class="l">This phase: planned spend</div><div class="v" style="color:${over ? "#FCA5A5" : "#fff"}">${eur(cost)} <small style="font-size:11px;color:#CBD5E1;font-weight:400">limit ${eur(pc.limit)}</small></div></div>
+   <div><div class="l">Budget left after this phase</div><div class="v">${eur(Math.max(0, afterLeft))}</div></div>
+   <div><div class="l">Pacing guide for this phase</div><div class="v">≈ ${eur(Math.round(pc.rec / 50) * 50)} <small style="font-size:11px;color:#CBD5E1;font-weight:400">budget left × this phase's share of demand</small></div></div>
+   <div><div class="l">Referral rewards reserved</div><div class="v" style="font-size:16px">${eur(M.planParts(G, d).referral)} <small style="font-size:11px;color:#CBD5E1;font-weight:400">max · €${d.referral.reward} per new customer, unused money stays</small></div></div></div>
+   ${warn ? `<div class="note ${over ? "red" : ""}" style="margin-top:8px">${esc(warn)}</div>` : ""}`;
+}
+function lastFor(ch) { const H = G.history; return H.length ? H[H.length - 1].channels[ch] : pilotChannels()[ch]; }
+function lastLine(ch) {
+  const c = lastFor(ch), paid = M.CH.find(x => x.id === ch).kind === "paid", cost = c.spend + (c.timeCost || 0);
+  return `<div class="hint"><b>Last time:</b> ${eur(cost)} spent${paid ? ` · CTR ${c.imp ? pct(c.clicks / c.imp, 2) : "–"} · CPC ${c.clicks ? eur(c.spend / c.clicks, 2) : "–"}` : ""} · ${num(c.su)} sign-ups (${num(c.fake || 0)} fake) · ${num(c.icp)} ideal · <b>${num(c.paying, 1)} paying</b> · CAC <b class="${c.paying > 0.5 && cost / c.paying <= 65 ? "good" : "bad"}">${c.paying > 0.5 ? eur(cost / c.paying) : "–"}</b></div>`;
+}
+function vGoogle() {
+  const d = G.decisions.google, r = G.phase, P = M.PHASES[r], gp = M.googlePlan(G, G.decisions, r);
+  const rows = Object.keys(M.KW).map(k => { const K = M.KW[k]; return `<tr><td><b>${K.label}</b><br><small class="muted">${esc(K.ex)}</small></td><td>${num(K.searches * P.weeks * P.demand)}</td><td>${eur(K.cpc, 2)}</td><td>${K.comp}</td><td>${pct(K.ctr, 1)}</td><td>${pct(K.icp, 0)}</td></tr>`; }).join("");
+  const clicks = Math.min(gp.clicksAvail, (d.budget || 0) / (gp.maxSpend / Math.max(1, gp.clicksAvail)));
+  return `<div class="grid g-side">
+  <div class="card"><div class="kicker">Data · Google Keyword Planner (Germany, this phase)</div><h3>How many people search, and what a click costs</h3>
+    <table><tr><th>Keyword group</th><th>Searches this phase</th><th title="Suggested cost per click">Typical CPC</th><th>Competition</th><th title="${H_.ctr}">Typical CTR</th><th>Ideal customers</th></tr>${rows}</table>
+    <div class="lbl2">How Google Ads works</div>
+    <div class="hint">Campaign → ad group → <b>keywords</b> → ad. Your ad only shows when someone <b>searches</b> one of your keywords. You pay per <b>click</b> (CPC). Your <b>max bid</b> decides how often you win the auction (impression share). <b>Negative keywords</b> block searches like "fifa", "manager game", "jobs".</div>
+    <div class="lbl2">Last time on Google</div>${lastLine("google")}
+  </div>
+  <div class="card"><div class="kicker">Your decision</div><h3>Google Search campaign</h3>
+    <div class="lbl2">Keywords</div><div class="opts">${opt("kw", "exact", d.kw, "Exact agent terms only", "Few searches, mostly agents")}${opt("kw", "exact_phrase", d.kw, "Exact + phrase", "More searches, still relevant")}${opt("kw", "all", d.kw, "Exact + phrase + broad", "Most volume, many wrong people")}</div>
+    <div class="lbl2">Negative keywords</div><div class="toggle" data-t="neg"><button data-v="1" class="${d.neg ? "on" : ""}">On</button><button data-v="0" class="${!d.neg ? "on" : ""}">Off</button></div>
+    <div class="lbl2">Max bid per click</div><div class="opts">${Object.keys(M.BID).map(k => opt("bid", k, d.bid, M.BID[k].label, "You win about " + pct(M.BID[k].is, 0) + " of the auctions")).join("")}</div>
+    <div class="lbl2">Budget this phase</div>${slider("gbudget", d.budget, 1500)}
+    <div class="hint" style="margin-top:10px"><b>Planner:</b> with these settings Google can spend at most about <b>${eur(gp.maxSpend)}</b> this phase (${num(gp.clicksAvail)} possible clicks). ${d.budget > gp.maxSpend ? `<span class="bad">Your budget is higher: about ${eur(d.budget - gp.maxSpend)} will not be spent.</span>` : `Expected clicks: about ${num(clicks)}.`}</div>
+  </div></div>`;
+}
+function vMeta() {
+  const d = G.decisions.meta, r = G.phase, P = M.PHASES[r], mp = M.metaPlan(G, G.decisions, r);
+  const rows = Object.keys(M.AUD).map(k => { const A = M.AUD[k], size = A.size == null ? Math.round(G.visits * 0.6) : A.size; return `<tr><td><b>${A.label}</b></td><td>${num(size)}</td><td>${eur(A.cpm * P.metaCpm, 2)}</td><td>${pct(A.ctr, 2)}</td><td>${pct(A.icp, 0)}</td></tr>`; }).join("");
+  return `<div class="grid g-side">
+  <div class="card"><div class="kicker">Data · Meta audiences (Germany, this phase)</div><h3>Who you can reach, and what 1,000 views cost</h3>
+    <table><tr><th>Audience</th><th>People</th><th title="${H_.cpm}">Typical CPM</th><th title="${H_.ctr}">Typical CTR</th><th>Ideal customers</th></tr>${rows}</table>
+    <div class="lbl2">How Meta Ads works</div>
+    <div class="hint">Campaign (<b>objective</b>: what Meta should find for you) → ad set (<b>audience</b>, <b>placement</b>, budget) → ad (<b>creative</b>). People are scrolling, not searching: the audience and the creative decide who arrives. You pay per 1,000 views (CPM). Small audiences get tired of the same ad: keep <b>frequency</b> under about 4 views per person a week.</div>
+    <div class="lbl2">Last time on Meta</div>${lastLine("meta")}
+  </div>
+  <div class="card"><div class="kicker">Your decision</div><h3>Meta campaign</h3>
+    <div class="lbl2">Objective</div><div class="opts">${opt("mobj", "traffic", d.obj, "Traffic", "Cheap clicks, Meta finds clickers")}${opt("mobj", "leads", d.obj, "Leads", "Pricier views, Meta finds people who sign up")}</div>
+    <div class="lbl2">Audience</div><div class="opts">${Object.keys(M.AUD).map(k => opt("maud", k, d.aud, M.AUD[k].label)).join("")}</div>
+    <div class="lbl2">Placement</div><div class="opts">${opt("mplace", "auto", d.place, "Automatic", "Includes Audience Network (ads in other apps)")}${opt("mplace", "feeds", d.place, "Feeds & Reels only", "Instagram and Facebook")}</div>
+    <div class="lbl2">Creative</div><div class="opts">${Object.keys(M.CREA).map(k => opt("mcrea", k, d.crea, M.CREA[k].label)).join("")}</div>
+    <div class="lbl2">Budget this phase</div>${slider("mbudget", d.budget, 1500)}
+    <div class="hint" style="margin-top:10px"><b>Planner:</b> about <b>${num(mp.imp)}</b> views at ${eur(mp.cpm, 2)} CPM, audience ${num(mp.size)} people → <b class="${mp.freq > 4 ? "bad" : "good"}">${mp.freq.toFixed(1)} views per person a week</b>${mp.freq > 4 ? " (too often: ad fatigue)" : ""}.</div>
+  </div></div>`;
+}
+function vOwned() {
+  const d = G.decisions, lp = M.liPlan(G, d, G.phase), P = M.PHASES[G.phase];
+  return `<div class="grid g2">
+  <div class="card"><div class="kicker">LinkedIn Ads</div><h3>Exact job titles, expensive views</h3>${lastLine("linkedin")}
+    <div class="lbl2">Targeting</div><div class="opts">${Object.keys(M.LI).map(k => opt("liaud", k, d.linkedin.aud, M.LI[k].label, num(M.LI[k].size) + " people · CPM about " + eur(M.LI[k].cpm) + " · ideal " + pct(M.LI[k].icp, 0))).join("")}</div>
+    <div class="lbl2">Budget this phase</div>${slider("libudget", d.linkedin.budget, 1500)}
+    <div class="hint" style="margin-top:8px"><b>Planner:</b> ${num(lp.imp)} views → <b class="${lp.freq > 4 ? "bad" : "good"}">${lp.freq.toFixed(1)} per person a week</b>.</div></div>
+  <div class="card"><div class="kicker">Partner webinar</div><h3>Teach in front of many agents at once</h3>${lastLine("webinar")}
+    <div class="lbl2">Webinars this phase (€400 each)</div><div class="toggle" data-t="web">${[0, 1, 2].map(n => `<button data-v="${n}" class="${d.webinar.count === n ? "on" : ""}">${n}</button>`).join("")}</div>
+    <div class="lbl2">With an agents' association as partner?</div><div class="toggle" data-t="partner"><button data-v="1" class="${d.webinar.partner ? "on" : ""}">Yes</button><button data-v="0" class="${!d.webinar.partner ? "on" : ""}">No</button></div>
+    <div class="hint" style="margin-top:8px">A second webinar in the same phase reaches fewer new people. ${G.phase === 0 ? "In the holidays, attendance is lower." : ""}</div></div>
+  <div class="card"><div class="kicker">Referral program</div><h3>Customers invite colleagues</h3>${lastLine("referral")}
+    <div class="lbl2">Reward per new paying customer (account credit)</div><div class="toggle" data-t="ref">${[0, 10, 25].map(n => `<button data-v="${n}" class="${d.referral.reward === n ? "on" : ""}">€${n}</button>`).join("")}</div>
+    <div class="hint" style="margin-top:8px">Paid only when a referred agent pays. The more happy customers you have, the more invitations. You have <b>${num(G.payingBase)}</b> paying customers now.</div></div>
+  <div class="card"><div class="kicker">Founder outreach</div><h3>Personal messages and calls</h3>${lastLine("outreach")}
+    <div class="lbl2">Founder hours this phase (max 20)</div><div class="row"><input type="range" id="hours" min="0" max="20" step="1" value="${d.outreach.hours}"><div class="amount" style="min-width:90px;text-align:right">${d.outreach.hours} h</div></div>
+    <div class="hint" style="margin-top:8px">No cash, but founder time is not free: each hour counts as €45 in your costs and profit.</div></div>
+  <div class="card"><div class="kicker">Content & newsletter</div><h3>Transfer-window report, LinkedIn posts</h3>${lastLine("content")}
+    <div class="lbl2">Budget this phase</div>${slider("cbudget", d.content.budget, 600)}
+    <div class="hint" style="margin-top:8px">Slow: about half of the effect comes in the <b>next</b> phase. Content in the last phase has less time to work.</div></div>
+  </div>`;
+}
+function vStrategy() {
+  const S = G.decisions.strategy, d = G.decisions, cost = M.planCost(G, d), left = M.phaseLimit(G) - cost;
+  const pp = M.planParts(G, d);
+  const lines = [["Google Search (max)", pp.google], ["Meta Ads", pp.meta], ["LinkedIn Ads", pp.linkedin], ["Webinars", pp.webinar], ["Content", pp.content], ["Creatives: " + M.PROD[S.prod].label, pp.creatives], ["Onboarding fix (once)", pp.onboarding], ["Referral rewards (reserved, max)", pp.referral]];
+  return `<div class="grid g2">
+  <div class="card"><div class="kicker">Strategy</div><h3>Who, what we say, and the offer</h3>
+    <div class="lbl2">Main target</div><div class="opts" style="grid-template-columns:1fr 1fr">${opt("target", "all", S.target, "Everyone")}${opt("target", "solo", S.target, "Solo agents", "~1,200 in Germany, decide fast")}${opt("target", "agency", S.target, "Agencies", "~300, several seats, care about privacy")}${opt("target", "club", S.target, "Clubs", "~150, decide slowly")}</div>
+    <div class="lbl2">Main message</div><div class="opts" style="grid-template-columns:1fr 1fr">${Object.keys(M.MSG).map(k => opt("msg", k, S.msg, "\"" + M.MSG[k] + "\"")).join("")}</div>
+    <div class="lbl2">Offer</div><div class="opts" style="grid-template-columns:1fr 1fr">${opt("offer", "monthly", S.offer, "Monthly plan", "Easy to start, customers leave faster")}${opt("offer", "annual", S.offer, "Annual plan, 2 months free", "Fewer buyers, but they stay much longer")}</div>
+    <div class="lbl2">Product</div>${G.onboardingBought ? `<div class="note green">Onboarding fix already done: more sign-ups run a first search.</div>` : `<label class="opt ${S.onboarding ? "sel" : ""}"><input type="checkbox" id="onb" ${S.onboarding ? "checked" : ""} style="display:inline;margin-right:8px"><b style="display:inline">Onboarding fix (€400, once)</b><small style="display:block">Welcome email + a ready-made first search. Today only 42% of sign-ups ever search.</small></label>`}
+    <div class="lbl2">Ad creatives this phase</div><div class="opts" style="grid-template-columns:1fr 1fr">${Object.keys(M.PROD).map(k => opt("prod", k, S.prod, M.PROD[k].label, "€" + M.PROD[k].cost + (M.PROD[k].hours ? " + " + M.PROD[k].hours + " team hours" : ""))).join("")}</div>
+  </div>
+  <div class="card"><div class="kicker">Plan and forecast</div><h3>Your plan for phase ${G.phase + 1}</h3>
+    <table>${lines.map(l => `<tr><td>${l[0]}</td><td>${eur(l[1])}</td></tr>`).join("")}<tr><td class="muted">Founder outreach (time, not cash)</td><td class="muted">${d.outreach.hours} h = ${eur(d.outreach.hours * M.HOUR_COST)}</td></tr>
+    <tr class="tot"><td>Cash this phase</td><td>${eur(cost)}</td></tr><tr><td>Limit for this phase</td><td>${eur(M.phaseLimit(G))}</td></tr><tr><td>Budget left after</td><td>${eur(Math.max(0, M.budgetLeft(G) - cost))}</td></tr></table>
+    ${left < 0 ? `<div class="note red">Over this phase's limit by ${eur(-left)}. Lower a channel, or <button class="btn sec" id="fit" style="padding:4px 10px;font-size:12px">make my plan fit the budget</button></div>` : ""}${fitMsg ? `<div class="note">Changed to fit the budget: ${esc(fitMsg)}.</div>` : ""}
+    <div class="lbl2">Forecast: how many NEW paying customers will this phase bring?</div>
+    <div class="row"><input type="number" id="forecast" min="0" max="999" step="1" inputmode="numeric" value="${d.forecast == null ? "" : d.forecast}" placeholder="e.g. 15"><span class="muted">Look at last phase's paying customers by channel, then adjust for demand and your changes.</span></div>
+    <div class="footer-nav"><span></span><button class="btn" id="run" ${left < 0 ? "disabled" : ""}>Run phase ${G.phase + 1} →</button></div>
+  </div></div>`;
+}
+function vDecide() {
+  const body = [vGoogle, vMeta, vOwned, vStrategy][step]();
+  return `<div class="wrap"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="kicker">Decisions · phase ${G.phase + 1}: ${M.PHASES[G.phase].name}</div><h1>${STEPS[step]}</h1></div><button class="btn sec" id="todash">← Dashboard</button></div>
+   <div class="steps" style="margin-top:12px">${STEPS.map((s, i) => `<div class="step ${i === step ? "on" : ""}" data-step="${i}">${i + 1}. ${s}</div>`).join("")}</div>
+   ${planBar()}<div style="margin-top:14px">${body}</div>
+   <div class="footer-nav"><button class="btn sec" id="prev" ${step === 0 ? "disabled" : ""}>← Back</button>${step < 3 ? `<button class="btn" id="next">Next: ${STEPS[step + 1]} →</button>` : ""}</div></div>`;
+}
+
+// ---------------- results
+function vResult() {
+  const h = G.history[G.history.length - 1], i = G.history.length - 1, P = M.PHASES[i];
+  const fc = h.forecast, err = fc != null ? fc - h.newPaying : null;
+  const N = M.CH.map(c => c.name.split(" ")[0]);
+  const spend = M.CH.map(c => h.channels[c.id].spend + (h.channels[c.id].timeCost || 0)), pay = M.CH.map(c => h.channels[c.id].paying);
+  const notes = h.notes.map(n => `<div class="note">${esc(n.t)}</div>`).join("");
+  const tips = [];
+  M.CH.forEach(c => { const x = h.channels[c.id], v = verdict(x)[0]; if (v === "Scale") tips.push(`<div class="note green"><b>${c.name}:</b> under half the €65 limit. Add money in small steps (+20–30%).</div>`); if ((v === "Cut" || v === "Cut / fix") && x.spend > 0) tips.push(`<div class="note red"><b>${c.name}:</b> far above €65 per customer. Change one thing (audience, keywords, placement) or move the money.</div>`); });
+  if (!G.onboardingBought && i < 2) tips.push(`<div class="note">Only ${pct(h.su ? h.active / h.su : 0, 0)} of sign-ups ran a first search. The onboarding fix raises this for every later phase.</div>`);
+  return `<div class="wrap"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="kicker">Results · phase ${i + 1}</div><h1>${P.name}: what happened</h1></div>
+   <button class="btn" id="nextphase">${G.done ? "See the final report →" : "Next phase: " + M.PHASES[G.phase].name + " →"}</button></div>
+  ${h.events.length ? `<div style="margin-top:10px">${h.events.map(e => `<div class="news"><b>Event:</b> ${esc(e)}</div>`).join("")}</div>` : ""}
+  <div class="grid g6" style="margin-top:12px">
+   <div class="card kpi"><div class="l">New paying customers</div><div class="v">${num(h.newPaying, 1)}</div><div class="s muted">${h.clubLate ? num(h.clubLate, 1) + " are clubs that decided late" : "&nbsp;"}</div></div>
+   <div class="card kpi"><div class="l">Your forecast</div><div class="v">${fc == null ? "–" : fc}</div><div class="s ${err == null ? "" : Math.abs(err) <= Math.max(2, h.newPaying * 0.2) ? "good" : "bad"}">${err == null ? "no forecast" : (err > 0 ? "+" : "") + num(err, 1) + " vs actual"}</div></div>
+   <div class="card kpi"><div class="l">Cash spent</div><div class="v">${eur(h.cash)}</div><div class="s muted">+ ${eur(h.timeCost)} team time</div></div>
+   <div class="card kpi"><div class="l">CAC (cash ÷ paying)</div><div class="v ${h.cac == null ? "" : h.cac <= 50 ? "good" : h.cac <= 65 ? "warn" : "bad"}">${eur(h.cac)}</div><div class="s muted">target €50 · limit €65<br>with team time ${eur(h.fullCac)}</div></div>
+   <div class="card kpi"><div class="l">Customer value (LTV)</div><div class="v">${eur(h.ltv)}</div><div class="s muted">${eur(h.ltvPer)} per customer · new MRR ${eur(h.mrr)}</div></div>
+   <div class="card kpi"><div class="l">Profit this phase</div><div class="v ${h.profit >= 0 ? "good" : "bad"}">${eur(h.profit)}</div><div class="s muted">value − cash − time</div></div></div>
+  <div class="card" style="margin-top:14px">${channelTable(h.channels, "Channel report", extraOf(h))}</div>
+  <div class="grid g3" style="margin-top:14px">
+   <div class="card"><h3>Cost and paying customers by channel</h3>${pairBars(M.CH.map((c, k) => ({ l: c.name, a: spend[k], b: pay[k] })), { a: "Cost (incl. founder time)", b: "New paying customers" })}</div>
+   <div class="card"><h3>CAC by channel</h3>${barH(cacRows(h.channels), { line: 65, lineLabel: "€65 limit", fmt: v => "€" + Math.round(v), max: 400 })}</div>
+   <div class="card"><h3>Funnel this phase</h3>${funnel([{ l: "Website visits", v: h.visits }, { l: "Sign-ups (incl. fake)", v: h.su }, { l: "Active (first AI search)", v: h.active }, { l: "Paying customers", v: h.newPaying }])}</div></div>
+  <div class="grid g2" style="margin-top:14px"><div class="card"><h3>What went wrong or right</h3>${notes || '<div class="muted">No warnings this phase.</div>'}</div><div class="card"><h3>Senior advice for the next phase</h3>${tips.join("") || '<div class="muted">Hold the plan and test one change.</div>'}</div></div>
+  <h2 style="margin:22px 0 10px">Was this phase profitable?</h2>
+  <div class="grid g-side"><div class="card"><h3>Profit by channel · phase ${i + 1}</h3>${profitTable(channelProfitRows(h.channels, extraOf(h)))}</div>
+   <div class="card"><h3>Profit or loss by channel · phase ${i + 1}</h3>${barDiv(channelProfitRows(h.channels, extraOf(h)).filter(x => x.cost > 0 || x.paying > 0.05).map(x => ({ l: x.l, v: x.profit })), { w: 560 })}</div></div>
+  <div class="grid g-side" style="margin-top:14px"><div class="card">${pnlTable(G.history)}</div><div class="card"><h3>Value created vs money spent</h3>${cumChart(G.history)}</div></div>
+  <div class="card" style="margin-top:14px">${trendTable(G.history)}</div>
+  <div class="footer-nav">${RANK_URL ? `<span class="muted">Save your team's progress to the class ranking (opens a new tab).</span>${rankLink("Save to class ranking")}` : "<span></span>"}<button class="btn" id="nextphase2">${G.done ? "See the final report →" : "Next phase →"}</button></div></div>`;
+}
+
+// ---------------- final
+function vFinal() {
+  const sc = M.score(G, M.refProfit()), T = sc.T, H = G.history;
+  const labels = M.PHASES.map((p, i) => (i + 1) + ". " + p.name);
+  const grade = sc.total >= 75 ? "Senior marketer" : sc.total >= 55 ? "Solid marketer" : sc.total >= 35 ? "Junior marketer" : "Learning phase";
+  const verdictLine = T.paying >= 100 && T.cac != null && T.cac <= 50 ? "Target reached: 100+ customers at €50 or less each." : T.paying >= 60 && T.cac != null && T.cac <= 65 ? "Minimum reached, target missed." : "Below the founders' minimum (60 customers at €65 or less each).";
+  return `<div class="wrap"><div class="kicker">Final report · ${esc(G.team)}</div><h1>The January window is over</h1>
+  <div class="grid g-side" style="margin-top:14px">
+   <div class="card"><div class="row" style="justify-content:space-between"><div><div class="big">${sc.total.toFixed(0)} <span style="font-size:18px" class="muted">/ 100</span></div><div class="muted">${grade}</div><div style="font-size:12px;max-width:220px" class="${T.paying >= 100 && T.cac <= 50 ? "good" : T.paying >= 60 && T.cac <= 65 ? "warn" : "bad"}">${verdictLine}</div></div>
+     <div class="center"><div class="l muted">New paying customers</div><div class="big">${num(T.paying, 0)}</div></div><div class="center"><div class="l muted">CAC</div><div class="big ${T.cac != null && T.cac <= 65 ? "good" : "bad"}">${eur(T.cac)}</div></div><div class="center"><div class="l muted">Profit</div><div class="big ${T.profit >= 0 ? "good" : "bad"}">${eur(T.profit)}</div></div></div>
+     <div style="margin-top:12px">${Object.values(sc.parts).map(p => `<div class="score-row"><div><b>${p.label}</b><br><small class="muted">${p.val}</small></div><div class="meter"><i style="width:${p.pts / p.max * 100}%"></i></div><div style="text-align:right"><b>${p.pts.toFixed(1)}</b> / ${p.max}</div></div>`).join("")}</div></div>
+   <div class="card"><h3>Why we score it this way</h3>
+     <div class="hint" style="margin-bottom:6px"><b>Customers (25):</b> 0 points at 30 customers, full points at the target of 100.</div>
+     <div class="hint" style="margin-bottom:6px"><b>Cost per customer (20):</b> full points at €45 or less; above €65 the value is less than 3× the cost.</div>
+     <div class="hint" style="margin-bottom:6px"><b>Profit (20):</b> customer value minus cash and founder time, compared with a careful senior plan.</div>
+     <div class="hint" style="margin-bottom:6px"><b>Ideal customers (15):</b> agents, agencies and clubs, not fans and bots. Target 60%+.</div>
+     <div class="hint" style="margin-bottom:6px"><b>Forecast (15):</b> a senior says the number before spending.</div>
+     <div class="hint"><b>Budget (5):</b> use the money, never more than €5,000.</div>
+     <div class="hint" style="margin-top:6px"><b>Small results count less:</b> cost, targeting and forecast points are multiplied by customers ÷ 100, so doing little cannot score high.</div></div></div>
+  <div class="grid g3" style="margin-top:14px">
+   <div class="card"><h3>Paying customers per phase</h3>${lineChart(labels, [{ c: COL.brand, v: H.map(h => h.newPaying), name: "Actual" }, { c: "#64748B", dash: true, v: H.map(h => h.forecast == null ? null : +h.forecast), name: "Your forecast" }], { fmt: v => num(v, 0) })}</div>
+   <div class="card"><h3>CAC per phase</h3>${lineChart(labels, [{ c: COL.navy, v: H.map(h => h.cac) }], { goal: 65, goalLabel: "€65", fmt: v => "€" + Math.round(v) })}</div>
+   <div class="card"><h3>Profit per phase</h3>${barDiv(H.map((h, i) => ({ l: labels[i], v: h.profit })))}</div></div>
+  <div class="card" style="margin-top:14px">${channelTable(sumChannels(), "All four phases by channel", sumExtra())}</div>
+  <div class="grid g-side" style="margin-top:14px"><div class="card"><h3>Profit by channel, all four phases</h3>${profitTable(channelProfitRows(sumChannels(), sumExtra()))}</div>
+   <div class="card"><h3>Profit or loss by channel</h3>${barDiv(channelProfitRows(sumChannels(), sumExtra()).filter(x => x.cost > 0 || x.paying > 0.05).map(x => ({ l: x.l, v: x.profit })), { w: 560 })}</div></div>
+  <div class="grid g-side" style="margin-top:14px"><div class="card">${pnlTable(H)}</div><div class="card"><h3>Value created vs money spent</h3>${cumChart(H)}</div></div>
+  <div class="card" style="margin-top:14px">${trendTable(H)}</div>
+  <div class="card" style="margin-top:14px"><h3>Hand in your result</h3>
+   ${RANK_URL ? `<p>Click to save your final result to the class ranking. It opens a new tab with the ranking; your score is recalculated there from your decisions.</p><div class="row" style="flex-wrap:wrap">${rankLink("Save final result to class ranking")}<a class="btn sec" href="${esc(RANK_URL)}" target="_blank" rel="noopener">View class ranking</a></div>` : ""}
+   <p class="muted" style="margin-bottom:6px">Backup: copy this result code and send it to your lecturer if the link does not work.</p>
+   <div class="row"><input type="text" id="rescode" readonly value="${esc("DV4|" + G.team + "|" + (G.id || "") + "|" + M.encodeDecisions(H.map(h => h.decisions)))}"><button class="btn sec" id="copycode">Copy</button></div></div>
+  <div class="footer-nav"><span class="muted">Present in 90 seconds: forecast vs reality, your best decision, one sentence to the CEO.</span><button class="btn sec" id="restart2">Play again</button></div></div>`;
+}
+function sumExtra() { return G.history.reduce((a, h) => { const e = extraOf(h); a.late += e.late; a.lateValue += e.lateValue; a.shared += e.shared; return a; }, { late: 0, lateValue: 0, shared: 0 }); }
+function sumChannels() { const o = {}; M.CH.forEach(c => { o[c.id] = { spend: 0, imp: 0, clicks: 0, su: 0, icp: 0, paying: 0, fake: 0, timeCost: 0, hours: 0, value: 0 }; G.history.forEach(h => { const x = h.channels[c.id]; Object.keys(o[c.id]).forEach(k => o[c.id][k] += (x[k] || 0)); }); }); return o; }
+
+// ---------------- render + events
+function render() {
+  if (G && G.done && view !== "result") view = "final";
+  const V = { start: vStart, dash: vDash, decide: vDecide, result: vResult, final: vFinal }[view] || vStart;
+  document.getElementById("app").innerHTML = header() + V();
+  bind(); save(); window.scrollTo(0, 0);
+}
+function rerenderKeep() { const y = window.scrollY; document.getElementById("app").innerHTML = header() + vDecide(); bind(); save(); window.scrollTo(0, y); }
+function bind() {
+  const on = (sel, ev, fn) => document.querySelectorAll(sel).forEach(e => e.addEventListener(ev, fn));
+  on("#go", "click", () => { const n = ($("#teamname").value || "").trim() || "Team"; G = M.newGame(n); view = "dash"; render(); });
+  on("#restart,#restart2", "click", () => { if (confirmRestart()) { G = null; view = "start"; step = 0; fitMsg = ""; render(); } });
+  on("#todecide", "click", () => { view = "decide"; step = 0; render(); });
+  on("#todash", "click", () => { view = "dash"; render(); });
+  on(".step", "click", e => { step = +e.currentTarget.dataset.step; render(); });
+  on("#next", "click", () => { step++; render(); });
+  on("#prev", "click", () => { step--; render(); });
+  let D = G && G.decisions;
+  const radio = (name, fn) => on(`input[name=${name}]`, "change", e => { fn(e.target.value); rerenderKeep(); });
+  if (D) {
+    radio("kw", v => D.google.kw = v); radio("bid", v => D.google.bid = v);
+    radio("mobj", v => D.meta.obj = v); radio("maud", v => D.meta.aud = v); radio("mplace", v => D.meta.place = v); radio("mcrea", v => D.meta.crea = v);
+    radio("liaud", v => D.linkedin.aud = v); radio("target", v => D.strategy.target = v); radio("msg", v => D.strategy.msg = v); radio("offer", v => D.strategy.offer = v); radio("prod", v => D.strategy.prod = v);
+    const rng = (id, fn) => on("#" + id, "change", e => { fn(+e.target.value); rerenderKeep(); });
+    const live = (id, f) => on("#" + id, "input", e => { e.target.parentNode.querySelector(".amount").textContent = f(+e.target.value); });
+    rng("gbudget", v => D.google.budget = v); rng("mbudget", v => D.meta.budget = v); rng("libudget", v => D.linkedin.budget = v); rng("cbudget", v => D.content.budget = v); rng("hours", v => D.outreach.hours = v);
+    ["gbudget", "mbudget", "libudget", "cbudget"].forEach(id => live(id, v => eur(v))); live("hours", v => v + " h");
+    on(".toggle button", "click", e => { const t = e.currentTarget.parentNode.dataset.t, v = +e.currentTarget.dataset.v;
+      if (t === "neg") D.google.neg = !!v; if (t === "web") D.webinar.count = v; if (t === "partner") D.webinar.partner = !!v; if (t === "ref") D.referral.reward = v; rerenderKeep(); });
+    on("#fit", "click", () => { fitMsg = M.fitPlan(G, D).join(", "); rerenderKeep(); });
+    on("#onb", "change", e => { D.strategy.onboarding = e.target.checked; rerenderKeep(); });
+    on("#forecast", "input", e => { const v = e.target.value.trim(), n = Number(v); D.forecast = v === "" || !isFinite(n) ? null : Math.max(0, Math.min(999, Math.round(n))); save(); });
+    on("#run", "click", () => {
+      if (D.forecast == null) { alertBox("Write your forecast first: a whole number from 0 to 999 new paying customers."); return; }
+      G.decisions = D = M.sanitize(D);
+      if (M.phaseLimit(G) - M.planCost(G, D) < -0.01) { alertBox("This plan is over this phase's limit. Click “make my plan fit the budget” or lower a channel."); return; }
+      try { lastRes = M.commit(G, D); } catch (err) { alertBox("Could not run this phase: " + err.message); return; }
+      fitMsg = ""; view = "result"; step = 0; render();
+    });
+  }
+  on("#nextphase,#nextphase2", "click", () => { view = G.done ? "final" : "dash"; render(); });
+  on("#copycode", "click", () => { const i = $("#rescode"); i.select(); try { navigator.clipboard.writeText(i.value).then(() => { $("#copycode").textContent = "Copied"; }, () => { $("#copycode").textContent = "Select + Ctrl C"; }); } catch (e) { $("#copycode").textContent = "Select + Ctrl C"; } });
+}
+function alertBox(msg) { const f = $("#forecast"); if (f) { f.style.borderColor = "#DC2626"; f.focus(); } const n = document.createElement("div"); n.className = "note red"; n.textContent = msg; const r = $("#run"); if (!r) return; const box = r.parentNode, old = box.previousElementSibling; if (old && old.classList.contains("runmsg")) old.remove(); n.classList.add("runmsg"); box.parentNode.insertBefore(n, box); }
+let restartArm = 0;
+function confirmRestart() { const b = $("#restart") || $("#restart2"); if (Date.now() - restartArm < 4000) return true; restartArm = Date.now(); if (b) b.textContent = "Click again to restart"; return false; }
+
+load(); render();
+})();
+</script>
+</body></html>
